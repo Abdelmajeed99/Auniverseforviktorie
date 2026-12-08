@@ -256,7 +256,12 @@ export function MemoryMuseumScene() {
             const meta = CATEGORY_META[mem.category];
             const Icon = meta.icon;
             const isVisited = openedIds.includes(mem.id);
-            const tiltClass = idx % 2 === 0 ? 'md:-rotate-1' : 'md:rotate-1';
+            const isPhoto = mem.category === 'photo';
+            const tiltClass = isPhoto
+              ? 'rotate-1 hover:rotate-0'
+              : idx % 2 === 0
+                ? 'md:-rotate-1'
+                : 'md:rotate-1';
 
             return (
               <motion.article
@@ -266,46 +271,87 @@ export function MemoryMuseumScene() {
                 transition={{ duration: 0.45, delay: Math.min(0.4, idx * 0.06) }}
                 className="group flex flex-col gap-3"
               >
-                {/* Framed Exhibit */}
-                <button
-                  type="button"
-                  onClick={() => handleOpenFrame(mem)}
-                  className={`relative overflow-hidden rounded-xl border-4 border-[#6c4f2b] bg-[#16101b] p-2.5 text-left shadow-[0_22px_50px_rgba(0,0,0,0.65)] ring-1 ring-[#d6b16b]/45 transition duration-300 hover:-translate-y-1.5 hover:ring-[#d6b16b] ${tiltClass}`}
-                >
-                  {/* Inner gold matting */}
-                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded border border-[#d6b16b]/35">
-                    <MemoryImageDisplay memory={mem} />
+                {/* Framed Exhibit (Polaroid style for photos, brass museum frame for others) */}
+                {isPhoto ? (
+                  <button
+                    type="button"
+                    onClick={() => handleOpenFrame(mem)}
+                    className={`relative overflow-hidden rounded-sm border border-[#dfd2bc] bg-[#fcf7ed] px-3 pt-3 pb-4 text-left shadow-[0_24px_54px_rgba(0,0,0,0.68)] transition duration-300 hover:-translate-y-1.5 ${tiltClass}`}
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#d6c6ac]">
+                      <MemoryImageDisplay memory={mem} />
 
-                    {/* Category Badge */}
-                    <div className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-[#080b1a]/80 px-2.5 py-1 text-[10px] tracking-wider uppercase text-[#fae8c0] backdrop-blur-sm">
-                      <Icon className="h-3 w-3 text-[#d6b16b]" />
-                      {meta.label}
+                      <div className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-[#080b1a]/80 px-2.5 py-1 text-[10px] tracking-wider uppercase text-[#fae8c0] backdrop-blur-sm">
+                        <Icon className="h-3 w-3 text-[#d6b16b]" />
+                        {meta.label}
+                      </div>
+
+                      <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-black/65 via-transparent to-transparent p-3 opacity-85 transition group-hover:opacity-100">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d6b16b]/45 bg-[#080b1a]/85 px-3 py-1 text-[11px] text-[#f9e7be]">
+                          <BookOpen className="h-3 w-3 text-[#d6b16b]" />
+                          {isVisited ? 'Reopen Polaroid' : 'Open Polaroid'}
+                        </span>
+                      </div>
                     </div>
 
-                    {/* Open Album Prompt on Hover */}
-                    <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-black/75 via-transparent to-transparent p-3 opacity-85 transition group-hover:opacity-100">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d6b16b]/45 bg-[#080b1a]/85 px-3 py-1 text-[11px] text-[#f9e7be]">
-                        <BookOpen className="h-3 w-3 text-[#d6b16b]" />
-                        {isVisited ? 'Reopen album page' : 'Open photograph album'}
-                      </span>
+                    {/* Handwritten Polaroid Caption on Wide Bottom Chin */}
+                    <div className="mt-3 flex items-end justify-between gap-2 px-1 pt-0.5 text-[#361c22]">
+                      <div className="min-w-0">
+                        <p className="font-hand truncate text-2xl leading-tight">
+                          {mem.polaroidCaption || mem.title}
+                        </p>
+                        <p className="mt-0.5 text-[10px] tracking-wider uppercase text-[#7f5336]/80">
+                          {mem.dateLabel}
+                        </p>
+                      </div>
+                      {isVisited && (
+                        <span className="shrink-0 text-xs text-[#8f4c38]" title="Opened">
+                          ✦
+                        </span>
+                      )}
                     </div>
-                  </div>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => handleOpenFrame(mem)}
+                    className={`relative overflow-hidden rounded-xl border-4 border-[#6c4f2b] bg-[#16101b] p-2.5 text-left shadow-[0_22px_50px_rgba(0,0,0,0.65)] ring-1 ring-[#d6b16b]/45 transition duration-300 hover:-translate-y-1.5 hover:ring-[#d6b16b] ${tiltClass}`}
+                  >
+                    {/* Inner gold matting */}
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded border border-[#d6b16b]/35">
+                      <MemoryImageDisplay memory={mem} />
 
-                  {/* Brass museum nameplate */}
-                  <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
-                    <div>
-                      <h3 className="font-display text-lg italic text-[#f6eee3]">
-                        {mem.title}
-                      </h3>
-                      <p className="text-[11px] text-[#d6b16b]/75">{mem.dateLabel}</p>
+                      {/* Category Badge */}
+                      <div className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-[#080b1a]/80 px-2.5 py-1 text-[10px] tracking-wider uppercase text-[#fae8c0] backdrop-blur-sm">
+                        <Icon className="h-3 w-3 text-[#d6b16b]" />
+                        {meta.label}
+                      </div>
+
+                      {/* Open Album Prompt on Hover */}
+                      <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-black/75 via-transparent to-transparent p-3 opacity-85 transition group-hover:opacity-100">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d6b16b]/45 bg-[#080b1a]/85 px-3 py-1 text-[11px] text-[#f9e7be]">
+                          <BookOpen className="h-3 w-3 text-[#d6b16b]" />
+                          {isVisited ? 'Reopen album page' : 'Open photograph album'}
+                        </span>
+                      </div>
                     </div>
-                    {isVisited && (
-                      <span className="text-xs text-[#d6b16b]" title="Opened">
-                        ✦
-                      </span>
-                    )}
-                  </div>
-                </button>
+
+                    {/* Brass museum nameplate */}
+                    <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
+                      <div>
+                        <h3 className="font-display text-lg italic text-[#f6eee3]">
+                          {mem.title}
+                        </h3>
+                        <p className="text-[11px] text-[#d6b16b]/75">{mem.dateLabel}</p>
+                      </div>
+                      {isVisited && (
+                        <span className="text-xs text-[#d6b16b]" title="Opened">
+                          ✦
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                )}
 
                 {/* Handwritten Margin Annotation beside/under frame */}
                 <div className="relative mx-2 rounded-lg border border-[#d6b16b]/25 bg-[#f7edd8]/95 px-4 py-2.5 text-[#382125] shadow-md">
@@ -358,14 +404,30 @@ export function MemoryMuseumScene() {
                 <X className="h-4 w-4" />
               </button>
 
-              {/* Left Album Page: Mounted Photo / Illustration */}
+              {/* Left Album Page: Polaroid Mount for Photos OR Brass Album Frame */}
               <div className="fairytale-parchment flex flex-col justify-center border-b border-[#8a6532]/25 p-5 sm:p-7 md:border-b-0 md:border-r">
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded border-4 border-[#fffaf0] shadow-[0_10px_28px_rgba(40,22,12,0.3)]">
-                  <MemoryImageDisplay memory={activeMemory} />
-                </div>
-                <p className="font-hand mt-3 text-center text-xl text-[#4c2e28]">
-                  {activeMemory.dateLabel}
-                </p>
+                {activeMemory.category === 'photo' ? (
+                  <div className="-rotate-1 rounded-sm border border-[#dfd2bc] bg-[#fcf8ef] px-3.5 pt-3.5 pb-6 shadow-[0_14px_34px_rgba(35,18,10,0.34)]">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden border border-[#d6c6ac]">
+                      <MemoryImageDisplay memory={activeMemory} />
+                    </div>
+                    <p className="font-hand mt-3 text-center text-2xl text-[#361c22]">
+                      {activeMemory.polaroidCaption || activeMemory.title}
+                    </p>
+                    <p className="mt-0.5 text-center text-[10px] tracking-widest uppercase text-[#7f5336]/80">
+                      {activeMemory.dateLabel}
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded border-4 border-[#fffaf0] shadow-[0_10px_28px_rgba(40,22,12,0.3)]">
+                      <MemoryImageDisplay memory={activeMemory} />
+                    </div>
+                    <p className="font-hand mt-3 text-center text-xl text-[#4c2e28]">
+                      {activeMemory.dateLabel}
+                    </p>
+                  </>
+                )}
               </div>
 
               {/* Right Album Page: Story, Song Note & Handwritten Margin */}
@@ -384,33 +446,37 @@ export function MemoryMuseumScene() {
 
                   {activeMemory.category === 'favorite-song' && (
                     <div className="mt-4 space-y-3 rounded-xl border border-[#8a6532]/30 bg-[#eadbc0]/75 p-4">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-3">
-                          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#421020] text-[#f9e7be]">
+                          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#421020] text-[#f9e7be]">
                             <Music className="h-4 w-4" />
                           </div>
                           <div>
                             <p className="text-xs font-semibold text-[#3a1620]">
-                              {activeMemory.songTitle || 'Our Song'}
+                              {activeMemory.songTitle?.trim() || 'Our Quiet Melody'}
                             </p>
-                            <p className="text-[11px] text-[#6a4638]">
-                              {activeMemory.songArtist || 'Soundtrack'}
-                            </p>
+                            {activeMemory.songArtist?.trim() ? (
+                              <p className="text-[11px] text-[#6a4638]">{activeMemory.songArtist}</p>
+                            ) : (
+                              <p className="text-[11px] italic text-[#6a4638]">
+                                Held in reserve for our soundtrack
+                              </p>
+                            )}
                           </div>
                         </div>
                         <button
                           type="button"
                           onClick={() => universeAudio.playFlowerBloom('music-box')}
-                          className="rounded-full border border-[#8a6532]/35 px-3 py-1 text-[11px] text-[#421020] hover:bg-[#421020]/10"
+                          className="shrink-0 rounded-full border border-[#8a6532]/35 px-3 py-1 text-[11px] text-[#421020] hover:bg-[#421020]/10"
                         >
                           Chime ♪
                         </button>
                       </div>
 
-                      {activeMemory.spotifyTrackId ? (
+                      {activeMemory.spotifyTrackId?.trim() && (
                         <iframe
                           src={`https://open.spotify.com/embed/track/${encodeURIComponent(
-                            activeMemory.spotifyTrackId,
+                            activeMemory.spotifyTrackId.trim(),
                           )}?utm_source=generator&theme=0`}
                           width="100%"
                           height="152"
@@ -419,21 +485,16 @@ export function MemoryMuseumScene() {
                           className="rounded-xl border-0"
                           title={activeMemory.songTitle || 'Spotify Track'}
                         />
-                      ) : (
-                        <div className="rounded-lg border border-dashed border-[#8a6532]/35 bg-[#f7edd9]/70 px-3 py-2.5 text-[11px] text-[#6b4834]">
-                          Spotify player ready — paste your <code className="font-mono">spotifyTrackId</code> into{' '}
-                          <code className="font-mono">PERSONAL_MUSEUM_SLOTS.favoriteSong</code>.
-                        </div>
                       )}
 
-                      {(activeMemory.lyricLine || activeMemory.personalLine) && (
+                      {(activeMemory.lyricLine?.trim() || activeMemory.personalLine?.trim()) && (
                         <div className="space-y-1 border-t border-[#8a6532]/20 pt-2.5">
-                          {activeMemory.lyricLine && (
+                          {activeMemory.lyricLine?.trim() && (
                             <p className="font-display text-base italic text-[#421020]">
                               {activeMemory.lyricLine}
                             </p>
                           )}
-                          {activeMemory.personalLine && (
+                          {activeMemory.personalLine?.trim() && (
                             <p className="text-xs leading-relaxed text-[#4f2e2b]">
                               {activeMemory.personalLine}
                             </p>

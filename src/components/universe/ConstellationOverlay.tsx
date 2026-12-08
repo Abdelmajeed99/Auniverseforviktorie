@@ -93,16 +93,18 @@ export function ConstellationOverlay() {
         </div>
 
         {/* Live Days Since We Started Talking Counter */}
-        <div className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-[#d6b16b]/25 bg-[#080b1a]/70 px-3.5 py-1 text-[11px] text-[#f6eee3]/85 backdrop-blur-md">
-          <Clock className="h-3 w-3 text-[#d6b16b]" />
-          <span className="font-mono tracking-wide text-[#fae7be]">
-            {elapsed.days}d · {String(elapsed.hours).padStart(2, '0')}h ·{' '}
-            {String(elapsed.mins).padStart(2, '0')}m · {String(elapsed.secs).padStart(2, '0')}s
-          </span>
-          <span className="text-[#cbb8e6]/80">
+        <div className="mt-2.5 inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#d6b16b]/25 bg-[#080b1a]/75 px-3.5 py-1 text-[11px] text-[#f6eee3]/85 backdrop-blur-md">
+          <Clock className="h-3 w-3 shrink-0 text-[#d6b16b]" />
+          <span className="font-semibold text-[#fae7be]">{elapsed.days}</span>
+          <span className="text-[#cbb8e6]/85">
             {language === 'cz'
               ? PERSONAL_TALKING_COUNTER.labelCz
               : PERSONAL_TALKING_COUNTER.labelEn}
+          </span>
+          <span className="text-[#d6b16b]/45">·</span>
+          <span className="font-mono text-[10px] tracking-wide text-[#fae7be]/90">
+            {String(elapsed.hours).padStart(2, '0')}h {String(elapsed.mins).padStart(2, '0')}m{' '}
+            {String(elapsed.secs).padStart(2, '0')}s
           </span>
         </div>
       </div>

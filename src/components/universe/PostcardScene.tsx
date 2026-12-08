@@ -10,8 +10,7 @@ export function PostcardScene() {
   const language = useUniverseStore((s) => s.language);
   const flipped = useUniverseStore((s) => s.progress.postcardFlipped);
   const setPostcardFlipped = useUniverseStore((s) => s.setPostcardFlipped);
-  const goToChapter = useUniverseStore((s) => s.goToChapter);
-  const customScenes = useUniverseStore((s) => s.config.customScenes);
+  const goToNextChapter = useUniverseStore((s) => s.goToNextChapter);
 
   const isCz = language === 'cz';
   const cz = CZECH_TRANSLATIONS.postcard;
@@ -33,9 +32,6 @@ export function PostcardScene() {
     universeAudio.playPaperTurn();
     setPostcardFlipped(!flipped);
   };
-
-  const nextTarget =
-    customScenes.length > 0 ? (`custom-${customScenes[0].id}` as const) : 'final-room';
 
   return (
     <div className="universe-scroll fixed inset-0 z-20 flex flex-col items-center justify-center px-4 pb-20 pt-20 sm:px-6">
@@ -295,7 +291,7 @@ export function PostcardScene() {
 
         <button
           type="button"
-          onClick={() => goToChapter(nextTarget)}
+          onClick={() => goToNextChapter()}
           className="inline-flex items-center gap-2 rounded-full bg-[#421020] px-6 py-2 text-xs font-medium text-[#fae8c0] ring-1 ring-[#d6b16b]/55 transition hover:bg-[#5c162d]"
         >
           {isCz ? cz.continueBtn : 'Continue to Final Room'} <ArrowRight className="h-3.5 w-3.5" />

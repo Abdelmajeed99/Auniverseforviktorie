@@ -12,6 +12,9 @@ import { ConstellationOverlay } from './components/universe/ConstellationOverlay
 import { PickAPetalOverlay } from './components/universe/PickAPetalOverlay';
 import { MemoryMuseumScene } from './components/universe/MemoryMuseumScene';
 import { PostcardScene } from './components/universe/PostcardScene';
+import { CairoToPragueScene } from './components/universe/CairoToPragueScene';
+import { TimelineScene } from './components/universe/TimelineScene';
+import { QuizScene } from './components/universe/QuizScene';
 import { FinalRoomOverlay } from './components/universe/FinalRoomOverlay';
 import { CustomSceneView } from './components/universe/CustomSceneView';
 import { PersonalizationDashboard } from './components/universe/PersonalizationDashboard';
@@ -101,6 +104,9 @@ function ViktorieUniverseExperience() {
       {chapter === 'pick-a-petal' && <PickAPetalOverlay />}
       {chapter === 'museum' && <MemoryMuseumScene />}
       {chapter === 'postcard' && <PostcardScene />}
+      {chapter === 'distance-map' && <CairoToPragueScene />}
+      {chapter === 'timeline' && <TimelineScene />}
+      {chapter === 'quiz' && <QuizScene />}
       {chapter === 'final-room' && <FinalRoomOverlay />}
       {activeCustomScene && <CustomSceneView scene={activeCustomScene} />}
 

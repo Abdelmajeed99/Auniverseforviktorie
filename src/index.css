@@ -151,6 +151,15 @@
   background: rgba(214, 177, 107, 0.58);
 }
 
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Recipient route scroll override */
 body.recipient-scroll,
 body.recipient-scroll #root {

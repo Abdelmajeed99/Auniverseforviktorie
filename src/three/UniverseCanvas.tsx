@@ -127,9 +127,12 @@ export function UniverseCanvas() {
           {chapter === 'constellation' && <Constellation3D />}
           {chapter === 'pick-a-petal' && <PickAPetal3D />}
           {chapter === 'final-room' && <FinalDome3D />}
-          {(chapter === 'museum' || chapter === 'postcard' || chapter.startsWith('custom-')) && (
-            <CustomAtmosphereStage />
-          )}
+          {(chapter === 'museum' ||
+            chapter === 'postcard' ||
+            chapter === 'distance-map' ||
+            chapter === 'timeline' ||
+            chapter === 'quiz' ||
+            chapter.startsWith('custom-')) && <CustomAtmosphereStage />}
 
           <PostEffects />
         </Suspense>

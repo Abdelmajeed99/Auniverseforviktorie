@@ -3,12 +3,15 @@ import {
   CHAPTER_META,
   CZECH_TRANSLATIONS,
   DEFAULT_UNIVERSE_CONFIG,
+  PERSONAL_CAIRO_PRAGUE,
   PERSONAL_ENDING_REPLY,
   PERSONAL_GARDEN_DETAILS,
   PERSONAL_INTRO_EASTER_EGG,
   PERSONAL_MUSEUM_SLOTS,
   PERSONAL_PETAL_PAYOFF,
+  PERSONAL_QUIZ,
   PERSONAL_TALKING_COUNTER,
+  PERSONAL_TIMELINE,
   PERSONAL_VOICE_NOTE,
 } from '../src/config/universeConfig';
 import { getOrderedChapters, useUniverseStore } from '../src/state/useUniverseStore';
@@ -145,13 +148,25 @@ describe('Viktorie — A Universe Made for You config & store', () => {
     expect(useUniverseStore.getState().language).toBe('cz');
     expect(CHAPTER_META.constellation.shortLabel).toBe('March 5th');
     expect(Object.keys(PERSONAL_MUSEUM_SLOTS)).toHaveLength(6);
+    expect(PERSONAL_MUSEUM_SLOTS.favoriteSong.songArtist).not.toContain('Put Artist Here');
     expect(Object.keys(PERSONAL_GARDEN_DETAILS)).toHaveLength(5);
     expect(PERSONAL_PETAL_PAYOFF.sevenThings).toHaveLength(7);
     expect(CZECH_TRANSLATIONS.postcard.letterParagraphs.length).toBeGreaterThanOrEqual(4);
     expect(CZECH_TRANSLATIONS.finalRoom.letterSalutation).toBe('Milá Viktorie,');
-    expect(PERSONAL_TALKING_COUNTER.startDateIso).toBeTruthy();
-    expect(PERSONAL_VOICE_NOTE.labelCz).toBeTruthy();
-    expect(PERSONAL_ENDING_REPLY.replyButtonCz).toBeTruthy();
+    expect(PERSONAL_TALKING_COUNTER.startDateIso).toContain('2026-11-24');
+    expect(PERSONAL_TALKING_COUNTER.labelEn).toBe('days since we started talking');
+    expect(PERSONAL_VOICE_NOTE.fileName).toBe('');
+    expect(PERSONAL_ENDING_REPLY.whatsappUrl).toBe('https://wa.me/201128878880');
+    expect(PERSONAL_ENDING_REPLY.prefilledMessage).toBe('Ahoj, právě jsem prošla celý svůj vesmír ♡');
+    expect(PERSONAL_CAIRO_PRAGUE.distanceKm).toBeGreaterThan(2000);
+    expect(PERSONAL_TIMELINE.items.length).toBeGreaterThanOrEqual(3);
+    expect(PERSONAL_QUIZ.questions).toHaveLength(5);
     expect(PERSONAL_INTRO_EASTER_EGG.messageCz).toBeTruthy();
+
+    const ordered = getOrderedChapters(DEFAULT_UNIVERSE_CONFIG);
+    expect(ordered).toContain('distance-map');
+    expect(ordered).toContain('timeline');
+    expect(ordered).toContain('quiz');
+    expect(ordered[ordered.length - 1]).toBe('final-room');
   });
 });

@@ -81,12 +81,12 @@ export function NavigationChrome() {
       {/* Top Fairytale Navigation Bar */}
       <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-1.5 px-2.5 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
         {/* Brand Emblem */}
-        <div className="pointer-events-auto flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border border-[#d6b16b]/25 bg-[#080b1a]/75 px-3 py-1.5 backdrop-blur-md sm:gap-2.5 sm:px-3.5">
+        <div className="pointer-events-auto flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border border-[#d6b16b]/25 bg-[#080b1a]/75 px-3 py-1.5 backdrop-blur-md sm:gap-2">
           <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#d6b16b] sm:h-4 sm:w-4" />
-          <span className="font-display text-sm italic tracking-wide text-[#f6eee3] sm:text-lg">
+          <span className="font-display text-sm italic tracking-wide text-[#f6eee3] sm:text-base xl:text-lg">
             {config.recipientName}
           </span>
-          <span className="hidden text-xs text-[#d6b16b]/70 md:inline">
+          <span className="hidden text-xs text-[#d6b16b]/70 xl:inline">
             · {config.birthDateDisplay}
           </span>
         </div>
@@ -94,7 +94,7 @@ export function NavigationChrome() {
         {/* Desktop Chapter Compass Pills */}
         <nav
           aria-label="Universe Chapters"
-          className="pointer-events-auto hidden max-w-[60vw] items-center gap-1 overflow-x-auto rounded-full border border-[#d6b16b]/20 bg-[#080b1a]/70 px-2 py-1 backdrop-blur-md lg:flex"
+          className="no-scrollbar pointer-events-auto hidden min-w-0 items-center gap-0.5 overflow-x-auto rounded-full border border-[#d6b16b]/20 bg-[#080b1a]/70 px-1.5 py-1 backdrop-blur-md lg:flex"
         >
           {chapters.map((ch) => {
             const info = getChapterDisplay(ch);
@@ -106,7 +106,7 @@ export function NavigationChrome() {
                 type="button"
                 onClick={() => goToChapter(ch)}
                 title={info.full}
-                className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs tracking-wide transition ${
+                className={`flex shrink-0 items-center gap-1 rounded-full px-1.5 py-1 text-[11px] tracking-wide transition 2xl:px-2.5 ${
                   active
                     ? 'bg-[#d6b16b]/25 text-[#f9e7be] ring-1 ring-[#d6b16b]/55'
                     : visited
@@ -150,14 +150,14 @@ export function NavigationChrome() {
             ) : (
               <VolumeX className="h-3.5 w-3.5 text-[#c98698]" />
             )}
-            <span className="hidden sm:inline">{musicPlaying ? 'Music On' : 'Music Off'}</span>
+            <span className="hidden 2xl:inline">{musicPlaying ? 'Music On' : 'Music Off'}</span>
           </button>
 
           <button
             type="button"
             onClick={handleToggleSfx}
             title={sfxEnabled ? 'Mute sound effects' : 'Enable sound effects'}
-            className="hidden rounded-full border border-white/15 bg-[#080b1a]/75 px-2.5 py-1.5 text-[11px] text-[#f6eee3]/75 backdrop-blur-md transition hover:border-[#d6b16b]/40 sm:inline-flex"
+            className="hidden rounded-full border border-white/15 bg-[#080b1a]/75 px-2.5 py-1.5 text-[11px] text-[#f6eee3]/75 backdrop-blur-md transition hover:border-[#d6b16b]/40 2xl:inline-flex"
           >
             SFX {sfxEnabled ? 'On' : 'Off'}
           </button>
@@ -166,7 +166,7 @@ export function NavigationChrome() {
             type="button"
             onClick={() => setQualityTier(qualityTier === 'cinematic' ? 'balanced' : 'cinematic')}
             title="Toggle graphics detail"
-            className="hidden rounded-full border border-white/15 bg-[#080b1a]/75 px-2.5 py-1.5 text-[11px] capitalize text-[#f6eee3]/70 backdrop-blur-md transition hover:border-[#d6b16b]/40 xl:inline-flex"
+            className="hidden rounded-full border border-white/15 bg-[#080b1a]/75 px-2.5 py-1.5 text-[11px] capitalize text-[#f6eee3]/70 backdrop-blur-md transition hover:border-[#d6b16b]/40 2xl:inline-flex"
           >
             {qualityTier}
           </button>
@@ -180,7 +180,7 @@ export function NavigationChrome() {
               className="flex min-h-[36px] min-w-[36px] items-center justify-center gap-1 rounded-full border border-[#d6b16b]/30 bg-[#080b1a]/75 px-2.5 py-1.5 text-xs text-[#d6b16b]/85 backdrop-blur-md transition hover:border-[#d6b16b] hover:bg-[#421020]/60 hover:text-[#fae6ba]"
             >
               <Feather className="h-3.5 w-3.5" />
-              <span className="hidden md:inline">Customize</span>
+              <span className="hidden 2xl:inline">Customize</span>
             </button>
           )}
 

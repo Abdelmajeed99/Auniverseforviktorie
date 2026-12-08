@@ -25,7 +25,10 @@ function WaxSealedVoiceLetter({ isCz }: { isCz: boolean }) {
   const [duration, setDuration] = useState(0);
   const [loadError, setLoadError] = useState(false);
 
-  const hasAudio = PERSONAL_VOICE_NOTE.audioUrl.trim().length > 0;
+  const hasAudio = PERSONAL_VOICE_NOTE.fileName.trim().length > 0;
+  const audioSrc = hasAudio
+    ? `/audio/${PERSONAL_VOICE_NOTE.fileName.trim().replace(/^\/+/, '')}`
+    : '';
 
   useEffect(() => {
     const el = audioRef.current;
@@ -34,9 +37,13 @@ function WaxSealedVoiceLetter({ isCz }: { isCz: boolean }) {
     };
   }, []);
 
+  if (!hasAudio || loadError) {
+    return null;
+  }
+
   const togglePlay = () => {
     const el = audioRef.current;
-    if (!el || !hasAudio || loadError) return;
+    if (!el) return;
     if (playing) {
       el.pause();
       setPlaying(false);
@@ -60,28 +67,25 @@ function WaxSealedVoiceLetter({ isCz }: { isCz: boolean }) {
 
   return (
     <div className="mt-4 rounded-xl border border-[#8a6532]/35 bg-[#ecdec3]/85 px-4 py-3 text-left shadow-inner">
-      {hasAudio && (
-        <audio
-          ref={audioRef}
-          src={PERSONAL_VOICE_NOTE.audioUrl}
-          preload="metadata"
-          onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-          onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
-          onEnded={() => {
-            setPlaying(false);
-            setCurrentTime(0);
-          }}
-          onError={() => setLoadError(true)}
-        />
-      )}
+      <audio
+        ref={audioRef}
+        src={audioSrc}
+        preload="metadata"
+        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+        onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+        onEnded={() => {
+          setPlaying(false);
+          setCurrentTime(0);
+        }}
+        onError={() => setLoadError(true)}
+      />
 
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={togglePlay}
-          disabled={!hasAudio || loadError}
           aria-label={playing ? 'Pause voice letter' : 'Play voice letter'}
-          className="gold-wax-seal flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#2c1908] transition hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60"
+          className="gold-wax-seal flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#2c1908] transition hover:scale-105"
         >
           {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-0.5" />}
         </button>
@@ -92,30 +96,21 @@ function WaxSealedVoiceLetter({ isCz }: { isCz: boolean }) {
               <Mic className="h-3.5 w-3.5 shrink-0 text-[#8a4534]" />
               <span>{isCz ? PERSONAL_VOICE_NOTE.labelCz : PERSONAL_VOICE_NOTE.labelEn}</span>
             </p>
-            {hasAudio && !loadError && (
-              <span className="shrink-0 font-mono text-[10px] text-[#6a4638]">
-                {formatAudioClock(currentTime)} / {formatAudioClock(duration)}
-              </span>
-            )}
+            <span className="shrink-0 font-mono text-[10px] text-[#6a4638]">
+              {formatAudioClock(currentTime)} / {formatAudioClock(duration)}
+            </span>
           </div>
 
-          {hasAudio && !loadError ? (
-            <input
-              type="range"
-              min={0}
-              max={duration || 1}
-              step={0.1}
-              value={currentTime}
-              onChange={handleSeek}
-              aria-label="Voice letter progress"
-              className="mt-1.5 h-1.5 w-full cursor-pointer accent-[#5e172d]"
-            />
-          ) : (
-            <p className="mt-0.5 text-[11px] italic text-[#6d4938]">
-              {isCz ? PERSONAL_VOICE_NOTE.subtitleCz : PERSONAL_VOICE_NOTE.subtitleEn}
-              {!hasAudio && ' · (Add your audio file to public/audio/ & set audioUrl)'}
-            </p>
-          )}
+          <input
+            type="range"
+            min={0}
+            max={duration || 1}
+            step={0.1}
+            value={currentTime}
+            onChange={handleSeek}
+            aria-label="Voice letter progress"
+            className="mt-1.5 h-1.5 w-full cursor-pointer accent-[#5e172d]"
+          />
         </div>
       </div>
     </div>
@@ -136,8 +131,12 @@ export function FinalRoomOverlay() {
   const isCz = language === 'cz';
   const cz = CZECH_TRANSLATIONS.finalRoom;
   const songMemory = museumMemories.find((m) => m.category === 'favorite-song');
-  const spotifyTrackId =
-    songMemory?.spotifyTrackId || PERSONAL_MUSEUM_SLOTS.favoriteSong.spotifyTrackId;
+  const spotifyTrackId = (
+    songMemory?.spotifyTrackId ||
+    PERSONAL_MUSEUM_SLOTS.favoriteSong.spotifyTrackId ||
+    ''
+  ).trim();
+  const hasSpotifyTrack = spotifyTrackId.length > 0;
 
   const finalBookOpened = useUniverseStore((s) => s.progress.finalBookOpened);
   const secretRevealed = useUniverseStore((s) => s.progress.secretRevealed);
@@ -161,13 +160,9 @@ export function FinalRoomOverlay() {
     setSongEmbedOpen(true);
   };
 
-  const replyText = isCz ? PERSONAL_ENDING_REPLY.replyTextCz : PERSONAL_ENDING_REPLY.replyTextEn;
-  const cleanWa = PERSONAL_ENDING_REPLY.whatsappNumber.replace(/[^\d]/g, '');
-  const replyHref = cleanWa
-    ? `https://wa.me/${cleanWa}?text=${encodeURIComponent(replyText)}`
-    : `mailto:${encodeURIComponent(PERSONAL_ENDING_REPLY.emailAddress)}?subject=${encodeURIComponent(
-        'Viktorie — A Universe Made for You',
-      )}&body=${encodeURIComponent(replyText)}`;
+  const replyHref = `${PERSONAL_ENDING_REPLY.whatsappUrl}?text=${encodeURIComponent(
+    PERSONAL_ENDING_REPLY.prefilledMessage,
+  )}`;
 
   return (
     <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between px-4 pb-16 pt-16 sm:px-6 sm:pt-20">
@@ -219,8 +214,8 @@ export function FinalRoomOverlay() {
               <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
                 <a
                   href={replyHref}
-                  target={cleanWa ? '_blank' : undefined}
-                  rel={cleanWa ? 'noopener noreferrer' : undefined}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#d6b16b]/55 bg-[#421020] px-4 py-1.5 text-xs font-medium text-[#fae8c0] transition hover:bg-[#5c162d]"
                 >
                   <MessageCircleHeart className="h-3.5 w-3.5 text-[#f4d48c]" />
@@ -290,14 +285,16 @@ export function FinalRoomOverlay() {
                 </p>
 
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={handlePlayOurSong}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#8a6532]/45 bg-[#ede0c6] px-4 py-2 text-xs font-medium text-[#421020] transition hover:bg-[#e5d2af]"
-                  >
-                    <Music className="h-3.5 w-3.5 text-[#5b172e]" />
-                    {isCz ? 'Přehrát naši písničku' : 'Play our song'}
-                  </button>
+                  {hasSpotifyTrack && (
+                    <button
+                      type="button"
+                      onClick={handlePlayOurSong}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#8a6532]/45 bg-[#ede0c6] px-4 py-2 text-xs font-medium text-[#421020] transition hover:bg-[#e5d2af]"
+                    >
+                      <Music className="h-3.5 w-3.5 text-[#5b172e]" />
+                      {isCz ? 'Přehrát naši písničku' : 'Play our song'}
+                    </button>
+                  )}
 
                   <button
                     type="button"
@@ -309,7 +306,7 @@ export function FinalRoomOverlay() {
                   </button>
                 </div>
 
-                {songEmbedOpen && (
+                {hasSpotifyTrack && songEmbedOpen && (
                   <div className="relative mt-3 rounded-xl border border-[#8a6532]/35 bg-[#120d19] p-3 text-left text-[#f6eee3]">
                     <button
                       type="button"
@@ -319,23 +316,16 @@ export function FinalRoomOverlay() {
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
-                    {spotifyTrackId ? (
-                      <iframe
-                        src={`https://open.spotify.com/embed/track/${encodeURIComponent(
-                          spotifyTrackId,
-                        )}?utm_source=generator&theme=0&autoplay=1`}
-                        width="100%"
-                        height="80"
-                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                        className="rounded-lg border-0 pr-6"
-                        title="Our Song on Spotify"
-                      />
-                    ) : (
-                      <p className="pr-6 text-xs text-[#fae6ba]">
-                        Paste your Spotify <code className="font-mono">spotifyTrackId</code> in{' '}
-                        <code className="font-mono">src/config/universeConfig.ts</code> to start the embed here.
-                      </p>
-                    )}
+                    <iframe
+                      src={`https://open.spotify.com/embed/track/${encodeURIComponent(
+                        spotifyTrackId,
+                      )}?utm_source=generator&theme=0&autoplay=1`}
+                      width="100%"
+                      height="80"
+                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                      className="rounded-lg border-0 pr-6"
+                      title="Our Song on Spotify"
+                    />
                   </div>
                 )}
               </div>

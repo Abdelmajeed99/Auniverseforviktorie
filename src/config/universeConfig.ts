@@ -1,211 +1,33 @@
-// ============================================================================
-// EDITABLE PERSONAL DATA FOR VIKTORIE (Deployed in code — NOT localStorage)
-// Fill in your personal details below before deploying to Vercel.
-// ============================================================================
-export const PERSONAL_MUSEUM_SLOTS = {
-  chatScreenshot: {
-    title: 'When a Quick Hello Forgot to End',
-    dateLabel: 'Late Evening · Cairo ↔ Czech Republic',
-    // Put your chat screenshot in public/memories/chat.jpg and set '/memories/chat.jpg'
-    imageUrl: '',
-    caption:
-      'You meant to reply for two minutes, and I meant to sleep an hour earlier—and somehow neither of us wanted to be the one to close the chat.',
-    handwrittenNote: 'One of those late-night chats I still smile scrolling back to.',
-  },
-  insideJoke: {
-    title: 'Our Unexplained Inside Joke',
-    dateLabel: 'Exhibit II · Only Makes Sense to Us',
-    imageUrl: '',
-    caption:
-      'Nobody else would understand why a single random phrase can still make us laugh on the spot—and that is exactly why it belongs inside a frame.',
-    handwrittenNote: 'Still one of my favorite jokes to bring up out of nowhere.',
-  },
-  favoriteSong: {
-    title: 'Our Song Across the Miles',
-    dateLabel: 'Nighttime Listening · Repeat',
-    imageUrl: '',
-    songTitle: 'Until I Found You',
-    songArtist: 'Put Artist Here',
-    // Paste only the Spotify Track ID (from open.spotify.com/track/TRACK_ID)
-    spotifyTrackId: '',
-    lyricLine: '“I would never fall in love again until I found her...”',
-    personalLine: 'Every time this plays, the room immediately slows down and feels warmer.',
-    caption:
-      'Some songs stop belonging to a playlist and start belonging to one specific person.',
-    handwrittenNote: 'Press play whenever you want a piece of this quiet mood.',
-  },
-  wordsSheSaid: {
-    title: 'Words You Said Offhandedly',
-    dateLabel: 'Preserved Word for Word',
-    imageUrl: '',
-    caption:
-      'You dropped it into conversation like it was nothing special at all—meanwhile I remembered every word of it long after we said goodnight.',
-    handwrittenNote: '“You somehow make ordinary evenings feel worth looking forward to.”',
-  },
-  photo: {
-    title: 'A Photograph Worth Keeping',
-    dateLabel: 'Czech Republic · Sunlight & Lanterns',
-    // Put your photo in public/memories/photo.jpg and set '/memories/photo.jpg'
-    imageUrl: '',
-    caption:
-      'Kept in an antique brass frame—a snapshot from your world that I could look at ten times and still notice something new to appreciate.',
-    handwrittenNote: 'My favorite kind of frame: simple, honest, and completely you.',
-  },
-  littleDetail: {
-    title: 'Small Things Remembered',
-    dateLabel: 'Curator’s Quiet Notes',
-    imageUrl: '',
-    caption:
-      'Your birthday on March 5th. How your Czech days have their own quiet rhythm. The subtle things you share without realizing someone is truly listening.',
-    handwrittenNote: 'Remembering your little details was never work—it just happened naturally.',
-  },
-};
+import {
+  PERSONAL_CAIRO_PRAGUE,
+  PERSONAL_ENDING_REPLY,
+  PERSONAL_GARDEN_DETAILS,
+  PERSONAL_INTRO_EASTER_EGG,
+  PERSONAL_MUSEUM_SLOTS,
+  PERSONAL_PETAL_PAYOFF,
+  PERSONAL_POSTCARD_DETAILS,
+  PERSONAL_QUIZ,
+  PERSONAL_TALKING_COUNTER,
+  PERSONAL_TIMELINE,
+  PERSONAL_VOICE_NOTE,
+  CZECH_TRANSLATIONS,
+  type PersonalDetailTag,
+} from './personalConstants';
 
-export interface PersonalDetailTag {
-  label: string;
-  value: string;
-}
-
-// 1-2 specific personal details per flower (edit these values directly!)
-export const PERSONAL_GARDEN_DETAILS: Record<string, PersonalDetailTag[]> = {
-  'flower-little-things': [
-    { label: 'Czech word I keep', value: 'Maličkosti (the little things)' },
-    { label: 'Favorite detail', value: 'Your small everyday updates & quiet rituals' },
-  ],
-  'flower-her-smile': [
-    { label: 'Something you love', value: 'Warm mornings, cozy drinks & soft music' },
-    { label: 'Czech touch', value: 'Úsměv — the kind that lingers' },
-  ],
-  'flower-her-personality': [
-    { label: 'One of your sparks', value: 'Your playful humor & honest voice' },
-    { label: 'Little quirk', value: 'How effortlessly you notice small things' },
-  ],
-  'flower-the-distance': [
-    { label: 'A place you mentioned', value: 'Prague & your favorite quiet corners in Bohemia' },
-    { label: 'Across the map', value: 'Cairo skies looking toward Czech stars' },
-  ],
-  'flower-the-wish': [
-    { label: 'My small Czech wish', value: 'Štěstí — gentle days & bright mornings' },
-    { label: 'Always worth keeping', value: 'Every dream you have quietly tucked away' },
-  ],
-};
-
-// Editable personal details on the Postcard (city/place she mentioned, Czech touch)
-export const PERSONAL_POSTCARD_DETAILS = {
-  placeMentioned: 'Beneath the northern evening stars · Bohemia',
-  czechGreetingTag: 'S láskou z druhé strany mapy (With love from across the map)',
-  littlePsLine: 'P.S. Still thinking about that corner of the Czech Republic you told me about.',
-};
-
-// Editable 7 petal payoff messages (6 things you like about her + 7th surprise)
-export const PERSONAL_PETAL_PAYOFF = {
-  sevenThings: [
-    '1. How your humor turns ordinary minutes into my favorite part of the day.',
-    '2. The quiet warmth in how you notice small details everyone else misses.',
-    '3. How honestly and effortlessly you stay completely yourself.',
-    '4. The sound of your laugh — especially when something catches you off guard.',
-    '5. Your softness and thoughtfulness, even on noisy or tiring days.',
-    '6. The calm comfort that comes just from talking with you late at night.',
-    '7. Surprise: every single petal was already yours — and you are cherished far more than seven lines can say. ♡',
-  ],
-  autoAdvanceDelaySeconds: 5,
-};
-
-// Editable short voice note in Final Chapter (drop your file in public/audio/ and set audioUrl)
-export const PERSONAL_VOICE_NOTE = {
-  // Example: '/audio/voice-letter.m4a'
-  audioUrl: '',
-  labelEn: 'A Wax-Sealed Voice Letter for You',
-  labelCz: 'Zapečetěný hlasový vzkaz pro tebe',
-  subtitleEn: 'A short voice message recorded just for Viktorie',
-  subtitleCz: 'Krátký hlasový vzkaz nahraný jen pro Viktorii',
-};
-
-// Editable start date for the live Constellation counter ("days since we started talking")
-export const PERSONAL_TALKING_COUNTER = {
-  // Use ISO format: 'YYYY-MM-DDTHH:mm:ssZ' (e.g. '2026-03-05T19:00:00Z')
-  startDateIso: '2026-03-05T00:00:00Z',
-  labelEn: 'since we started talking',
-  labelCz: 'od chvíle, co jsme si začali psát',
-};
-
-// Editable soft reply link & final End Screen copy
-export const PERSONAL_ENDING_REPLY = {
-  // Set your WhatsApp phone in international format without '+' (e.g. '201012345678'), OR set email
-  whatsappNumber: '',
-  emailAddress: '',
-  replyTextCz: 'Ahoj, právě jsem prošla celý svůj vesmír ♡',
-  replyTextEn: 'Hey, I just walked through the universe you made for me ♡',
-  replyButtonCz: 'Napsat krátkou odpověď ♡',
-  replyButtonEn: 'Send a soft reply ♡',
-  endBadgeCz: 'Konec · Vytvořeno pro Viktorii',
-  endBadgeEn: 'The End · Made for Viktorie',
-  endMessageCz: 'Děkuji, že jsi tímhle malým světem prošla. Doufám, že ti zůstal tichý úsměv.',
-  endMessageEn: 'Thank you for wandering through this little world. I hope it left you with a quiet smile.',
-};
-
-// Editable secret message unlocked by tapping the intro Golden Wax Seal 3 times
-export const PERSONAL_INTRO_EASTER_EGG = {
-  badgeCz: 'Tajná pečeť nalezena ✦',
-  badgeEn: 'Secret Wax Seal Found ✦',
-  titleCz: 'Malé tajemství na samém začátku',
-  titleEn: 'A Little Secret Before You Begin',
-  messageCz:
-    'Kdo ťukne na zlatou pečeť třikrát, najde ještě jednu větu navíc: i kdybys viděla jen tuhle stránku a nic víc, už teď jsem moc rád, že tu jsi, Viki. ♡',
-  messageEn:
-    "Whoever taps the golden seal three times unlocks one extra truth: even if you only ever saw this first page, I'm already so glad you're here, Viki. ♡",
-};
-
-// Czech translations for Postcard & Final Letter (CZ/EN toggle defaults to CZ)
-export const CZECH_TRANSLATIONS = {
-  postcard: {
-    chapterBadge: 'Kapitola VI · Dopis z daleka',
-    title: 'Pohlednice z daleka',
-    subtitle: 'Posláno přes míle a časová pásma — otoč pohlednici, ať si přečteš zadní stranu.',
-    frontCaption: 'Pozdravy pod noční oblohou',
-    turnCard: 'Otočit pohlednici',
-    flipBack: 'Zobrazit přední stranu',
-    readBack: 'Přečíst zadní stranu',
-    continueBtn: 'Pokračovat do poslední místnosti',
-    noteHeader: 'Letecky · Osobní vzkaz',
-    clickFrontHint: 'Klikni pro zobrazení přední ilustrace',
-    letterParagraphs: [
-      'Je něco krásného na tom poznat někoho, kdo žije úplně jiný život, pod úplně jinou oblohou, a přesto mít chuť poznávat jeho malý svět čím dál víc.',
-      'Nevím, co přinese budoucnost, a nechci si hrát na to, že to vím.',
-      'Ale jsem upřímně rád, že jsem tě poznal.',
-      'A když nic jiného, tak doufám, že ti tenhle malý kousek internetu vykouzlí úsměv na tváři.',
-    ],
-    psNote: 'P.S. Pořád myslím na to místo v Česku, o kterém jsi mi vyprávěla.',
-    signature: 'Od někoho z druhé strany mapy',
-  },
-  finalRoom: {
-    chapterBadge: 'Poslední kapitola · Svatyně pod sklem',
-    title: 'Ještě jedna maličkost',
-    subtitle:
-      'Uvnitř skleněného skleníku plného vznášejících se květů čeká na sametovém podstavci jediná kniha.',
-    bookCoverTitle: 'Pro Viktorii',
-    bookCoverSubtitle: 'Poslední stránka',
-    openPrompt: 'Klikni na starožitnou knihu na podstavci — nebo ji otevři tady.',
-    openButton: 'Otevřít starožitnou knihu',
-    letterSalutation: 'Milá Viktorie,',
-    letterParagraphs: [
-      'Mohl jsem ti jen poslat zprávu. Mohl jsem napsat odstavec, koupit ti květiny nebo ti prostě říct, že jsi pro mě výjimečná.',
-      'Ale chtěl jsem něco vytvořit.',
-      'Něco, co můžeš prozkoumat, něco, co tě třeba rozesměje, něco, co ti vykouzlí úsměv, i kdyby jen na malou chvilku.',
-      'Nevím přesně, jak bude vypadat zítřek, a nečekám, že bys měla všechny odpovědi.',
-      'Vím jen to, že poznat tě je něco, čeho si upřímně vážím.',
-      'Nic mi za to nedlužíš. Žádnou odpověď, žádný slib, ani žádný konkrétní pocit.',
-      'Chtěl jsem jen, abys věděla, že si někdo někde myslí, že jsi docela výjimečná.',
-      'A že ten někdo chtěl vytvořit malý vesmír jen pro tebe.',
-      'Všechno nejlepší skoro ke všemu, Viktorie.',
-    ],
-    letterClosing: 'Se vší náklonností.',
-    bottomLine: 'Vytvořeno s láskou, jen pro Viktorii. ♡',
-    secretButtonLabel: 'Ještě jedno tajemství...',
-    secretRevealLine: 'Někteří lidé si zaslouží květiny. Ty jsi dostala celý vesmír.',
-    rereadButton: 'Přečíst si dopis znovu',
-    returnOpeningButton: 'Zpět na začátek',
-  },
+export {
+  PERSONAL_CAIRO_PRAGUE,
+  PERSONAL_ENDING_REPLY,
+  PERSONAL_GARDEN_DETAILS,
+  PERSONAL_INTRO_EASTER_EGG,
+  PERSONAL_MUSEUM_SLOTS,
+  PERSONAL_PETAL_PAYOFF,
+  PERSONAL_POSTCARD_DETAILS,
+  PERSONAL_QUIZ,
+  PERSONAL_TALKING_COUNTER,
+  PERSONAL_TIMELINE,
+  PERSONAL_VOICE_NOTE,
+  CZECH_TRANSLATIONS,
+  type PersonalDetailTag,
 };
 
 export type BuiltInChapterId =
@@ -215,6 +37,9 @@ export type BuiltInChapterId =
   | 'pick-a-petal'
   | 'museum'
   | 'postcard'
+  | 'distance-map'
+  | 'timeline'
+  | 'quiz'
   | 'final-room';
 
 export type ChapterId = BuiltInChapterId | `custom-${string}`;
@@ -299,6 +124,7 @@ export interface MemoryFrameItem {
   spotifyTrackId?: string;
   lyricLine?: string;
   personalLine?: string;
+  polaroidCaption?: string;
   accentTone: 'gold' | 'rose' | 'lavender' | 'burgundy';
   illustrationMotif: 'tea' | 'stars' | 'letter' | 'music' | 'train' | 'laugh' | 'lantern';
 }
@@ -493,11 +319,14 @@ export const CHAPTER_META: Record<
   'pick-a-petal': { number: 'IV', label: 'Pick a Petal', shortLabel: 'Petals' },
   museum: { number: 'V', label: 'Memory Museum', shortLabel: 'Museum' },
   postcard: { number: 'VI', label: 'Postcard from Afar', shortLabel: 'Postcard' },
-  'final-room': { number: 'VII', label: 'Just One More Thing', shortLabel: 'The Book' },
+  'distance-map': { number: 'VII', label: 'Cairo to Prague', shortLabel: 'Cairo ↔ Prague' },
+  timeline: { number: 'VIII', label: 'Our Story So Far', shortLabel: 'Timeline' },
+  quiz: { number: 'IX', label: 'How Well Do You Know Us?', shortLabel: 'Quiz' },
+  'final-room': { number: 'X', label: 'Just One More Thing', shortLabel: 'The Book' },
 };
 
 export const DEFAULT_UNIVERSE_CONFIG: UniverseConfig = {
-  version: 2,
+  version: 3,
   siteTitle: 'Viktorie — A Universe Made for You.',
   tagline: 'Somewhere between a thousand stars, I found a reason to create one more.',
   centralMessage:
@@ -772,6 +601,7 @@ export const DEFAULT_UNIVERSE_CONFIG: UniverseConfig = {
         title: PERSONAL_MUSEUM_SLOTS.photo.title,
         dateLabel: PERSONAL_MUSEUM_SLOTS.photo.dateLabel,
         imageUrl: PERSONAL_MUSEUM_SLOTS.photo.imageUrl || undefined,
+        polaroidCaption: PERSONAL_MUSEUM_SLOTS.photo.polaroidCaption,
         caption: PERSONAL_MUSEUM_SLOTS.photo.caption,
         handwrittenNote: PERSONAL_MUSEUM_SLOTS.photo.handwrittenNote,
         accentTone: 'gold',

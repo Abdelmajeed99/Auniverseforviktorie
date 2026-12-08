@@ -205,6 +205,9 @@ export function getOrderedChapters(config: UniverseConfig): ChapterId[] {
     'pick-a-petal',
     'museum',
     'postcard',
+    'distance-map',
+    'timeline',
+    'quiz',
     ...customIds,
     'final-room',
   ];
