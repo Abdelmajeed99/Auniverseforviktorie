@@ -4,7 +4,6 @@ import {
   ArrowRight,
   BookOpen,
   Camera,
-  Feather,
   HeartHandshake,
   MessageCircleHeart,
   Music,
@@ -13,7 +12,12 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import type { MemoryCategory, MemoryFrameItem } from '../../config/universeConfig';
+import {
+  CZECH_TRANSLATIONS,
+  PERSONAL_MUSEUM_SLOTS,
+  type MemoryCategory,
+  type MemoryFrameItem,
+} from '../../config/universeConfig';
 import { useUniverseStore } from '../../state/useUniverseStore';
 import { loadMediaDataUrl } from '../../utils/mediaStorage';
 import { universeAudio } from '../../audio/UniverseAudio';
@@ -27,6 +31,48 @@ const CATEGORY_META: Record<MemoryCategory, { label: string; icon: typeof Camera
   quote: { label: 'Words She Said', icon: Quote },
   detail: { label: 'Little Detail', icon: HeartHandshake },
 };
+
+function getLocalizedMemoryCopy(mem: MemoryFrameItem, isCz: boolean) {
+  if (!isCz) {
+    return {
+      title: mem.title,
+      dateLabel: mem.dateLabel,
+      caption: mem.caption,
+      handwrittenNote: mem.handwrittenNote,
+      polaroidCaption: mem.polaroidCaption,
+      personalLine: mem.personalLine,
+    };
+  }
+
+  const slotMap: Record<
+    string,
+    {
+      titleCz?: string;
+      dateLabelCz?: string;
+      captionCz?: string;
+      handwrittenNoteCz?: string;
+      polaroidCaptionCz?: string;
+      personalLineCz?: string;
+    }
+  > = {
+    'mem-1': PERSONAL_MUSEUM_SLOTS.chatScreenshot,
+    'mem-2': PERSONAL_MUSEUM_SLOTS.insideJoke,
+    'mem-3': PERSONAL_MUSEUM_SLOTS.favoriteSong,
+    'mem-4': PERSONAL_MUSEUM_SLOTS.wordsSheSaid,
+    'mem-5': PERSONAL_MUSEUM_SLOTS.photo,
+    'mem-6': PERSONAL_MUSEUM_SLOTS.littleDetail,
+  };
+
+  const czSlot = slotMap[mem.id];
+  return {
+    title: czSlot?.titleCz || mem.title,
+    dateLabel: czSlot?.dateLabelCz || mem.dateLabel,
+    caption: czSlot?.captionCz || mem.caption,
+    handwrittenNote: czSlot?.handwrittenNoteCz || mem.handwrittenNote,
+    polaroidCaption: czSlot?.polaroidCaptionCz || mem.polaroidCaption,
+    personalLine: czSlot?.personalLineCz || mem.personalLine,
+  };
+}
 
 function VintageMotifArt({
   motif,
@@ -165,12 +211,14 @@ function MemoryImageDisplay({ memory }: { memory: MemoryFrameItem }) {
 
 export function MemoryMuseumScene() {
   const museum = useUniverseStore((s) => s.config.museum);
-  const hideCreatorButton = useUniverseStore((s) => s.config.hideCreatorButton);
+  const language = useUniverseStore((s) => s.language);
   const openedIds = useUniverseStore((s) => s.progress.openedMemoryIds);
   const activeMemoryId = useUniverseStore((s) => s.activeMemoryId);
   const openMemory = useUniverseStore((s) => s.openMemory);
   const goToChapter = useUniverseStore((s) => s.goToChapter);
-  const setCreatorOpen = useUniverseStore((s) => s.setCreatorOpen);
+
+  const isCz = language === 'cz';
+  const cz = CZECH_TRANSLATIONS.museum;
 
   const [filter, setFilter] = useState<'all' | MemoryCategory>('all');
 
@@ -180,11 +228,15 @@ export function MemoryMuseumScene() {
       : museum.memories.filter((m) => m.category === filter);
 
   const activeMemory = museum.memories.find((m) => m.id === activeMemoryId) ?? null;
+  const activeCopy = activeMemory ? getLocalizedMemoryCopy(activeMemory, isCz) : null;
 
   const handleOpenFrame = (mem: MemoryFrameItem) => {
     universeAudio.playPaperTurn();
     openMemory(mem.id);
   };
+
+  const getCategoryLabel = (cat: MemoryCategory) =>
+    isCz ? cz.categories[cat] : CATEGORY_META[cat].label;
 
   return (
     <div className="universe-scroll fixed inset-0 z-20 px-4 pb-24 pt-20 sm:px-8">
@@ -196,12 +248,14 @@ export function MemoryMuseumScene() {
           className="text-center"
         >
           <p className="text-[11px] tracking-[0.28em] uppercase text-[#d6b16b]/85">
-            Chapter V · Curated Archive
+            {isCz ? cz.chapterBadge : 'Chapter V · Curated Archive'}
           </p>
           <h2 className="font-display mt-1 text-3xl italic text-[#f6eee3] sm:text-5xl">
-            {museum.title}
+            {isCz ? cz.title : museum.title}
           </h2>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-[#f6eee3]/75">{museum.subtitle}</p>
+          <p className="mx-auto mt-2 max-w-xl text-sm text-[#f6eee3]/75">
+            {isCz ? cz.subtitle : museum.subtitle}
+          </p>
         </motion.div>
 
         {/* Category Filter Bar */}
@@ -215,7 +269,7 @@ export function MemoryMuseumScene() {
                 : 'border border-white/15 bg-[#080b1a]/60 text-[#f6eee3]/70 hover:text-[#f6eee3]'
             }`}
           >
-            All Frames ({museum.memories.length})
+            {isCz ? `${cz.allFrames} (${museum.memories.length})` : `All Frames (${museum.memories.length})`}
           </button>
           {(Object.keys(CATEGORY_META) as MemoryCategory[]).map((cat) => {
             const count = museum.memories.filter((m) => m.category === cat).length;
@@ -233,21 +287,10 @@ export function MemoryMuseumScene() {
                 }`}
               >
                 <Icon className="h-3 w-3 text-[#d6b16b]" />
-                <span>{CATEGORY_META[cat].label}</span>
+                <span>{getCategoryLabel(cat)}</span>
               </button>
             );
           })}
-
-          {!hideCreatorButton && (
-            <button
-              type="button"
-              onClick={() => setCreatorOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#d6b16b]/40 bg-[#421020]/60 px-3.5 py-1.5 text-xs text-[#fae7be] transition hover:bg-[#421020]"
-            >
-              <Feather className="h-3 w-3" />
-              Add Photo or Memory
-            </button>
-          )}
         </div>
 
         {/* Gallery Wall of Antique Frames + Handwritten Side Annotations */}
@@ -255,8 +298,14 @@ export function MemoryMuseumScene() {
           {filtered.map((mem, idx) => {
             const meta = CATEGORY_META[mem.category];
             const Icon = meta.icon;
+            const copy = getLocalizedMemoryCopy(mem, isCz);
+            const catLabel = getCategoryLabel(mem.category);
             const isVisited = openedIds.includes(mem.id);
             const isPhoto = mem.category === 'photo';
+            const songSubtitle =
+              mem.category === 'favorite-song' && mem.songTitle && mem.songArtist
+                ? `${mem.songTitle} · ${mem.songArtist}`
+                : copy.dateLabel;
             const tiltClass = isPhoto
               ? 'rotate-1 hover:rotate-0'
               : idx % 2 === 0
@@ -283,13 +332,19 @@ export function MemoryMuseumScene() {
 
                       <div className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-[#080b1a]/80 px-2.5 py-1 text-[10px] tracking-wider uppercase text-[#fae8c0] backdrop-blur-sm">
                         <Icon className="h-3 w-3 text-[#d6b16b]" />
-                        {meta.label}
+                        {catLabel}
                       </div>
 
                       <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-black/65 via-transparent to-transparent p-3 opacity-85 transition group-hover:opacity-100">
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d6b16b]/45 bg-[#080b1a]/85 px-3 py-1 text-[11px] text-[#f9e7be]">
                           <BookOpen className="h-3 w-3 text-[#d6b16b]" />
-                          {isVisited ? 'Reopen Polaroid' : 'Open Polaroid'}
+                          {isVisited
+                            ? isCz
+                              ? cz.reopenPolaroid
+                              : 'Reopen Polaroid'
+                            : isCz
+                              ? cz.openPolaroid
+                              : 'Open Polaroid'}
                         </span>
                       </div>
                     </div>
@@ -298,14 +353,14 @@ export function MemoryMuseumScene() {
                     <div className="mt-3 flex items-end justify-between gap-2 px-1 pt-0.5 text-[#361c22]">
                       <div className="min-w-0">
                         <p className="font-hand truncate text-2xl leading-tight">
-                          {mem.polaroidCaption || mem.title}
+                          {copy.polaroidCaption || copy.title}
                         </p>
                         <p className="mt-0.5 text-[10px] tracking-wider uppercase text-[#7f5336]/80">
-                          {mem.dateLabel}
+                          {copy.dateLabel}
                         </p>
                       </div>
                       {isVisited && (
-                        <span className="shrink-0 text-xs text-[#8f4c38]" title="Opened">
+                        <span className="shrink-0 text-xs text-[#8f4c38]" title="✦">
                           ✦
                         </span>
                       )}
@@ -324,28 +379,34 @@ export function MemoryMuseumScene() {
                       {/* Category Badge */}
                       <div className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-[#080b1a]/80 px-2.5 py-1 text-[10px] tracking-wider uppercase text-[#fae8c0] backdrop-blur-sm">
                         <Icon className="h-3 w-3 text-[#d6b16b]" />
-                        {meta.label}
+                        {catLabel}
                       </div>
 
-                      {/* Open Album Prompt on Hover */}
+                      {/* Open Frame Prompt on Hover */}
                       <div className="absolute inset-0 flex items-end justify-center bg-gradient-to-t from-black/75 via-transparent to-transparent p-3 opacity-85 transition group-hover:opacity-100">
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d6b16b]/45 bg-[#080b1a]/85 px-3 py-1 text-[11px] text-[#f9e7be]">
                           <BookOpen className="h-3 w-3 text-[#d6b16b]" />
-                          {isVisited ? 'Reopen album page' : 'Open photograph album'}
+                          {isVisited
+                            ? isCz
+                              ? cz.reopenFrame
+                              : 'Reopen album page'
+                            : isCz
+                              ? cz.openFrame
+                              : 'Open album frame'}
                         </span>
                       </div>
                     </div>
 
                     {/* Brass museum nameplate */}
                     <div className="mt-2.5 flex items-center justify-between gap-2 px-1">
-                      <div>
-                        <h3 className="font-display text-lg italic text-[#f6eee3]">
-                          {mem.title}
+                      <div className="min-w-0">
+                        <h3 className="font-display truncate text-lg italic text-[#f6eee3]">
+                          {copy.title}
                         </h3>
-                        <p className="text-[11px] text-[#d6b16b]/75">{mem.dateLabel}</p>
+                        <p className="truncate text-[11px] text-[#d6b16b]/75">{songSubtitle}</p>
                       </div>
                       {isVisited && (
-                        <span className="text-xs text-[#d6b16b]" title="Opened">
+                        <span className="shrink-0 text-xs text-[#d6b16b]" title="✦">
                           ✦
                         </span>
                       )}
@@ -356,7 +417,7 @@ export function MemoryMuseumScene() {
                 {/* Handwritten Margin Annotation beside/under frame */}
                 <div className="relative mx-2 rounded-lg border border-[#d6b16b]/25 bg-[#f7edd8]/95 px-4 py-2.5 text-[#382125] shadow-md">
                   <span className="absolute -top-1.5 left-4 h-3 w-3 rounded-full bg-[#b53f52] shadow" />
-                  <p className="font-hand text-xl leading-snug">{mem.handwrittenNote}</p>
+                  <p className="font-hand text-xl leading-snug">{copy.handwrittenNote}</p>
                 </div>
               </motion.article>
             );
@@ -370,14 +431,15 @@ export function MemoryMuseumScene() {
             onClick={() => goToChapter('postcard')}
             className="inline-flex items-center gap-2 rounded-full border border-[#d6b16b]/55 bg-[#421020]/85 px-6 py-2.5 text-xs font-medium tracking-wider uppercase text-[#fae8c0] shadow-lg transition hover:bg-[#5b172e]"
           >
-            Next: A Postcard from Far Away <ArrowRight className="h-3.5 w-3.5" />
+            {isCz ? cz.continueButton : 'Next: A Postcard from Far Away'}{' '}
+            <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
 
       {/* Opened Old Photograph Album Modal */}
       <AnimatePresence>
-        {activeMemory && (
+        {activeMemory && activeCopy && (
           <motion.div
             key={activeMemory.id}
             initial={{ opacity: 0 }}
@@ -398,7 +460,7 @@ export function MemoryMuseumScene() {
               <button
                 type="button"
                 onClick={() => openMemory(null)}
-                aria-label="Close photograph album"
+                aria-label={isCz ? cz.closeAria : 'Close photograph album'}
                 className="absolute right-3 top-3 z-20 rounded-full bg-[#080b1a]/75 p-2 text-[#f6eee3] hover:bg-[#421020]"
               >
                 <X className="h-4 w-4" />
@@ -412,10 +474,10 @@ export function MemoryMuseumScene() {
                       <MemoryImageDisplay memory={activeMemory} />
                     </div>
                     <p className="font-hand mt-3 text-center text-2xl text-[#361c22]">
-                      {activeMemory.polaroidCaption || activeMemory.title}
+                      {activeCopy.polaroidCaption || activeCopy.title}
                     </p>
                     <p className="mt-0.5 text-center text-[10px] tracking-widest uppercase text-[#7f5336]/80">
-                      {activeMemory.dateLabel}
+                      {activeCopy.dateLabel}
                     </p>
                   </div>
                 ) : (
@@ -424,7 +486,7 @@ export function MemoryMuseumScene() {
                       <MemoryImageDisplay memory={activeMemory} />
                     </div>
                     <p className="font-hand mt-3 text-center text-xl text-[#4c2e28]">
-                      {activeMemory.dateLabel}
+                      {activeCopy.dateLabel}
                     </p>
                   </>
                 )}
@@ -434,14 +496,14 @@ export function MemoryMuseumScene() {
               <div className="fairytale-parchment universe-scroll flex max-h-[70vh] flex-col justify-between p-6 sm:p-8">
                 <div>
                   <p className="text-[11px] tracking-[0.22em] uppercase text-[#7f5236]">
-                    {CATEGORY_META[activeMemory.category].label}
+                    {getCategoryLabel(activeMemory.category)}
                   </p>
                   <h3 className="font-display mt-1 text-2xl italic text-[#3d1320] sm:text-3xl">
-                    {activeMemory.title}
+                    {activeCopy.title}
                   </h3>
 
                   <p className="mt-4 text-sm leading-relaxed text-[#312023] sm:text-base">
-                    {activeMemory.caption}
+                    {activeCopy.caption}
                   </p>
 
                   {activeMemory.category === 'favorite-song' && (
@@ -453,13 +515,15 @@ export function MemoryMuseumScene() {
                           </div>
                           <div>
                             <p className="text-xs font-semibold text-[#3a1620]">
-                              {activeMemory.songTitle?.trim() || 'Our Quiet Melody'}
+                              {activeMemory.songTitle?.trim() || 'Into You'}
                             </p>
                             {activeMemory.songArtist?.trim() ? (
-                              <p className="text-[11px] text-[#6a4638]">{activeMemory.songArtist}</p>
+                              <p className="text-[11px] text-[#6a4638]">
+                                {activeMemory.songArtist}
+                              </p>
                             ) : (
                               <p className="text-[11px] italic text-[#6a4638]">
-                                Held in reserve for our soundtrack
+                                {isCz ? cz.songReserveSub : 'Held in reserve for our soundtrack'}
                               </p>
                             )}
                           </div>
@@ -469,7 +533,7 @@ export function MemoryMuseumScene() {
                           onClick={() => universeAudio.playFlowerBloom('music-box')}
                           className="shrink-0 rounded-full border border-[#8a6532]/35 px-3 py-1 text-[11px] text-[#421020] hover:bg-[#421020]/10"
                         >
-                          Chime ♪
+                          {isCz ? cz.chimeButton : 'Chime ♪'}
                         </button>
                       </div>
 
@@ -483,20 +547,20 @@ export function MemoryMuseumScene() {
                           allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                           loading="lazy"
                           className="rounded-xl border-0"
-                          title={activeMemory.songTitle || 'Spotify Track'}
+                          title={activeMemory.songTitle || 'Into You — Ariana Grande'}
                         />
                       )}
 
-                      {(activeMemory.lyricLine?.trim() || activeMemory.personalLine?.trim()) && (
+                      {(activeMemory.lyricLine?.trim() || activeCopy.personalLine?.trim()) && (
                         <div className="space-y-1 border-t border-[#8a6532]/20 pt-2.5">
                           {activeMemory.lyricLine?.trim() && (
                             <p className="font-display text-base italic text-[#421020]">
                               {activeMemory.lyricLine}
                             </p>
                           )}
-                          {activeMemory.personalLine?.trim() && (
+                          {activeCopy.personalLine?.trim() && (
                             <p className="text-xs leading-relaxed text-[#4f2e2b]">
-                              {activeMemory.personalLine}
+                              {activeCopy.personalLine}
                             </p>
                           )}
                         </div>
@@ -506,7 +570,7 @@ export function MemoryMuseumScene() {
 
                   <div className="mt-5 border-l-2 border-[#b5485c]/55 pl-4">
                     <p className="font-hand text-2xl leading-snug text-[#4e222b]">
-                      “{activeMemory.handwrittenNote}”
+                      “{activeCopy.handwrittenNote}”
                     </p>
                   </div>
                 </div>
@@ -517,7 +581,7 @@ export function MemoryMuseumScene() {
                     onClick={() => openMemory(null)}
                     className="rounded-full bg-[#421020] px-5 py-2 text-xs text-[#fae8c0] hover:bg-[#5c162d]"
                   >
-                    Close Album Page
+                    {isCz ? cz.closeButton : 'Close Album Page'}
                   </button>
                 </div>
               </div>

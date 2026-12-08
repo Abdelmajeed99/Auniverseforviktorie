@@ -1,5 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Compass, Flower2, Sparkles, Volume2, X } from 'lucide-react';
+import {
+  CZECH_TRANSLATIONS,
+  PERSONAL_GARDEN_DETAILS_CZ,
+} from '../../config/universeConfig';
 import { useUniverseStore } from '../../state/useUniverseStore';
 import { universeAudio } from '../../audio/UniverseAudio';
 
@@ -109,6 +113,7 @@ function DistanceSkyIllustration({
 
 export function GardenOverlay() {
   const garden = useUniverseStore((s) => s.config.garden);
+  const language = useUniverseStore((s) => s.language);
   const bloomedIds = useUniverseStore((s) => s.progress.bloomedFlowerIds);
   const activeFlowerId = useUniverseStore((s) => s.activeFlowerId);
   const selectFlower = useUniverseStore((s) => s.selectFlower);
@@ -116,7 +121,17 @@ export function GardenOverlay() {
   const setGardenTargetPos = useUniverseStore((s) => s.setGardenTargetPos);
   const goToChapter = useUniverseStore((s) => s.goToChapter);
 
+  const isCz = language === 'cz';
+  const cz = CZECH_TRANSLATIONS.garden;
+
   const activeFlower = garden.flowers.find((f) => f.id === activeFlowerId) ?? null;
+  const activeFlowerCz = activeFlower ? cz.flowers[activeFlower.id] : undefined;
+  const activeDetails = activeFlower
+    ? isCz && PERSONAL_GARDEN_DETAILS_CZ[activeFlower.id]
+      ? PERSONAL_GARDEN_DETAILS_CZ[activeFlower.id]
+      : activeFlower.personalDetails
+    : undefined;
+
   const bloomedCount = garden.flowers.filter((f) => bloomedIds.includes(f.id)).length;
   const allBloomed = bloomedCount >= garden.flowers.length;
 
@@ -141,13 +156,15 @@ export function GardenOverlay() {
       <div className="flex flex-col items-center gap-3">
         <div className="text-center">
           <p className="text-[11px] tracking-[0.26em] uppercase text-[#d6b16b]/85">
-            Chapter II · {bloomedCount} of {garden.flowers.length} Flowers Bloomed
+            {isCz
+              ? `${cz.chapterBadgePrefix} · ${cz.bloomedWord} ${bloomedCount} ${cz.ofWord} ${garden.flowers.length} ${cz.flowersWord}`
+              : `Chapter II · ${bloomedCount} of ${garden.flowers.length} Flowers Bloomed`}
           </p>
           <h2 className="font-display mt-0.5 text-2xl italic text-[#f6eee3] drop-shadow-[0_4px_16px_rgba(0,0,0,0.85)] sm:text-4xl">
-            {garden.title}
+            {isCz ? cz.title : garden.title}
           </h2>
           <p className="mt-1 hidden max-w-lg text-xs text-[#f6eee3]/75 sm:block">
-            {garden.guideHint}
+            {isCz ? cz.guideHint : garden.guideHint}
           </p>
         </div>
 
@@ -156,6 +173,11 @@ export function GardenOverlay() {
           {garden.flowers.map((flower, i) => {
             const isBloomed = bloomedIds.includes(flower.id);
             const isActive = activeFlowerId === flower.id;
+            const czFlower = cz.flowers[flower.id];
+            const chipTitle =
+              isCz && czFlower
+                ? czFlower.shortTitle
+                : flower.title.replace(/^Flower [IVX]+\s*[—-]\s*/, '');
             return (
               <button
                 key={flower.id}
@@ -177,7 +199,7 @@ export function GardenOverlay() {
                   }}
                 />
                 <span className="max-w-[125px] truncate">
-                  {i + 1}. {flower.title.replace(/^Flower [IVX]+\s*[—-]\s*/, '')}
+                  {i + 1}. {chipTitle}
                 </span>
               </button>
             );
@@ -200,7 +222,7 @@ export function GardenOverlay() {
               <button
                 type="button"
                 onClick={() => selectFlower(null)}
-                aria-label="Close flower message"
+                aria-label={isCz ? cz.closeAria : 'Close flower message'}
                 className="absolute right-4 top-4 rounded-full p-1.5 text-[#5c3a32]/70 transition hover:bg-[#8a6532]/15 hover:text-[#2b1a1d]"
               >
                 <X className="h-4 w-4" />
@@ -209,29 +231,33 @@ export function GardenOverlay() {
               <div className="universe-scroll min-h-0 flex-1 pr-1">
                 <div className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#7f5336]">
                   <Flower2 className="h-3.5 w-3.5" style={{ color: activeFlower.petalColor }} />
-                  <span>{activeFlower.subtitle}</span>
+                  <span>
+                    {isCz && activeFlowerCz ? activeFlowerCz.subtitle : activeFlower.subtitle}
+                  </span>
                 </div>
 
                 <h3 className="font-display mt-1 text-2xl italic text-[#381421] sm:text-3xl">
-                  {activeFlower.title}
+                  {isCz && activeFlowerCz ? activeFlowerCz.title : activeFlower.title}
                 </h3>
 
                 {activeFlower.hasDistanceMap && (
                   <DistanceSkyIllustration
-                    fromLabel={activeFlower.distanceFrom || 'Egypt'}
-                    toLabel={activeFlower.distanceTo || 'Czech Republic'}
+                    fromLabel={isCz ? cz.distanceFrom : activeFlower.distanceFrom || 'Egypt'}
+                    toLabel={isCz ? cz.distanceTo : activeFlower.distanceTo || 'Czech Republic'}
                   />
                 )}
 
                 <div className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#322023] sm:text-[15px]">
-                  {activeFlower.message.map((para, idx) => (
-                    <p key={idx}>{para}</p>
-                  ))}
+                  {(isCz && activeFlowerCz ? activeFlowerCz.message : activeFlower.message).map(
+                    (para, idx) => (
+                      <p key={idx}>{para}</p>
+                    ),
+                  )}
                 </div>
 
-                {activeFlower.personalDetails && activeFlower.personalDetails.length > 0 && (
+                {activeDetails && activeDetails.length > 0 && (
                   <div className="mt-4 grid gap-2 border-t border-[#8a6532]/20 pt-3 sm:grid-cols-2">
-                    {activeFlower.personalDetails.map((detail, idx) => (
+                    {activeDetails.map((detail, idx) => (
                       <div
                         key={idx}
                         className="rounded-xl border border-[#8a6532]/25 bg-[#ede0c6]/70 px-3 py-2"
@@ -255,7 +281,7 @@ export function GardenOverlay() {
                   className="inline-flex items-center gap-1.5 text-xs text-[#6f4830] hover:text-[#421020]"
                 >
                   <Volume2 className="h-3.5 w-3.5" />
-                  Hear blossom chime
+                  {isCz ? cz.hearChime : 'Hear blossom chime'}
                 </button>
 
                 <div className="flex items-center gap-2">
@@ -264,14 +290,14 @@ export function GardenOverlay() {
                     onClick={() => selectFlower(null)}
                     className="min-h-[36px] rounded-full border border-[#8a6532]/30 px-4 py-1.5 text-xs text-[#4b2d22] hover:bg-[#8a6532]/10"
                   >
-                    Keep wandering
+                    {isCz ? cz.keepWandering : 'Keep wandering'}
                   </button>
                   <button
                     type="button"
                     onClick={handleNextFlower}
                     className="inline-flex min-h-[36px] items-center gap-1 rounded-full bg-[#421020] px-4 py-1.5 text-xs text-[#fae8c0] hover:bg-[#58162c]"
                   >
-                    Next flower <ArrowRight className="h-3.5 w-3.5" />
+                    {isCz ? cz.nextFlower : 'Next flower'} <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
               </div>
@@ -289,8 +315,12 @@ export function GardenOverlay() {
             <Compass className="h-3.5 w-3.5 text-[#d6b16b]" />
             <span>
               {allBloomed
-                ? 'Every blossom in the garden has opened for you.'
-                : 'Click the meadow to wander, drag to look around, or tap a flower to bloom.'}
+                ? isCz
+                  ? cz.allBloomedHint
+                  : 'Every blossom in the garden has opened for you.'
+                : isCz
+                  ? cz.defaultHint
+                  : 'Click the meadow to wander, drag to look around, or tap a flower to bloom.'}
             </span>
             {allBloomed && (
               <button
@@ -298,7 +328,7 @@ export function GardenOverlay() {
                 onClick={() => goToChapter('constellation')}
                 className="inline-flex items-center gap-1 rounded-full bg-[#d6b16b]/25 px-3 py-1 text-xs font-medium text-[#fae7be] ring-1 ring-[#d6b16b]/60 hover:bg-[#d6b16b]/40"
               >
-                <Sparkles className="h-3 w-3" /> Look up at March 5th Sky
+                <Sparkles className="h-3 w-3" /> {isCz ? cz.lookUpCta : 'Look up at March 5th Sky'}
               </button>
             )}
           </motion.div>

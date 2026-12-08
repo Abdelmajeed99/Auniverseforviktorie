@@ -84,7 +84,15 @@ function WaxSealedVoiceLetter({ isCz }: { isCz: boolean }) {
         <button
           type="button"
           onClick={togglePlay}
-          aria-label={playing ? 'Pause voice letter' : 'Play voice letter'}
+          aria-label={
+            playing
+              ? isCz
+                ? 'Pozastavit hlasový vzkaz'
+                : 'Pause voice letter'
+              : isCz
+                ? 'Přehrát hlasový vzkaz'
+                : 'Play voice letter'
+          }
           className="gold-wax-seal flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#2c1908] transition hover:scale-105"
         >
           {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 translate-x-0.5" />}
@@ -108,7 +116,7 @@ function WaxSealedVoiceLetter({ isCz }: { isCz: boolean }) {
             step={0.1}
             value={currentTime}
             onChange={handleSeek}
-            aria-label="Voice letter progress"
+            aria-label={isCz ? 'Průběh hlasového vzkazu' : 'Voice letter progress'}
             className="mt-1.5 h-1.5 w-full cursor-pointer accent-[#5e172d]"
           />
         </div>
@@ -127,16 +135,28 @@ export function FinalRoomOverlay() {
   const setMusicPlaying = useUniverseStore((s) => s.setMusicPlaying);
 
   const [songEmbedOpen, setSongEmbedOpen] = useState(false);
+  const [songPlayNonce, setSongPlayNonce] = useState(0);
+  const songContainerRef = useRef<HTMLDivElement | null>(null);
 
   const isCz = language === 'cz';
   const cz = CZECH_TRANSLATIONS.finalRoom;
   const songMemory = museumMemories.find((m) => m.category === 'favorite-song');
+  const favoriteSongDefaults = PERSONAL_MUSEUM_SLOTS.favoriteSong;
+
   const spotifyTrackId = (
     songMemory?.spotifyTrackId ||
-    PERSONAL_MUSEUM_SLOTS.favoriteSong.spotifyTrackId ||
+    favoriteSongDefaults.spotifyTrackId ||
     ''
   ).trim();
   const hasSpotifyTrack = spotifyTrackId.length > 0;
+  const resolvedSongTitle = (songMemory?.songTitle || favoriteSongDefaults.songTitle).trim();
+  const resolvedSongArtist = (songMemory?.songArtist || favoriteSongDefaults.songArtist).trim();
+  const resolvedLyricLine = (songMemory?.lyricLine || favoriteSongDefaults.lyricLine).trim();
+  const resolvedPersonalLine = (
+    isCz
+      ? favoriteSongDefaults.personalLineCz || favoriteSongDefaults.personalLine
+      : songMemory?.personalLine || favoriteSongDefaults.personalLine
+  ).trim();
 
   const finalBookOpened = useUniverseStore((s) => s.progress.finalBookOpened);
   const secretRevealed = useUniverseStore((s) => s.progress.secretRevealed);
@@ -158,6 +178,10 @@ export function FinalRoomOverlay() {
     universeAudio.setMusicEnabled(false);
     setMusicPlaying(false);
     setSongEmbedOpen(true);
+    setSongPlayNonce((n) => n + 1);
+    window.setTimeout(() => {
+      songContainerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 80);
   };
 
   const replyHref = `${PERSONAL_ENDING_REPLY.whatsappUrl}?text=${encodeURIComponent(
@@ -206,7 +230,9 @@ export function FinalRoomOverlay() {
               <p className="mt-2 text-xs italic leading-relaxed text-[#f6eee3]/90 sm:text-sm">
                 {isCz ? PERSONAL_ENDING_REPLY.endMessageCz : PERSONAL_ENDING_REPLY.endMessageEn}
               </p>
-              <p className="mt-1.5 text-[11px] italic text-[#d5c7eb]/75">{centralMessage}</p>
+              <p className="mt-1.5 text-[11px] italic text-[#d5c7eb]/75">
+                {isCz ? CZECH_TRANSLATIONS.common.centralMessage : centralMessage}
+              </p>
               <p className="mt-2.5 text-xs tracking-widest text-[#e6c278]">
                 {isCz ? cz.bottomLine : footerKeepsake}
               </p>
@@ -277,6 +303,57 @@ export function FinalRoomOverlay() {
                 </div>
 
                 <WaxSealedVoiceLetter isCz={isCz} />
+
+                {hasSpotifyTrack && songEmbedOpen && (
+                  <div
+                    ref={songContainerRef}
+                    className="relative mt-4 rounded-xl border border-[#8a6532]/40 bg-[#120d19] p-3.5 text-left text-[#f6eee3] shadow-lg"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setSongEmbedOpen(false)}
+                      aria-label={isCz ? 'Zavřít přehrávač písničky' : 'Close song player'}
+                      className="absolute right-2.5 top-2.5 rounded-full p-1 text-[#f6eee3]/70 hover:bg-white/10"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+
+                    <div className="mb-2.5 flex items-center gap-2 pr-6">
+                      <Music className="h-3.5 w-3.5 shrink-0 text-[#d6b16b]" />
+                      <p className="text-xs font-medium text-[#fae7be]">
+                        {resolvedSongTitle || 'Into You'}
+                        {resolvedSongArtist ? ` — ${resolvedSongArtist}` : ''}
+                      </p>
+                    </div>
+
+                    <iframe
+                      key={`spotify-final-${songPlayNonce}`}
+                      src={`https://open.spotify.com/embed/track/${encodeURIComponent(
+                        spotifyTrackId,
+                      )}?utm_source=generator&theme=0&autoplay=1`}
+                      width="100%"
+                      height="152"
+                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                      className="rounded-lg border-0"
+                      title={`${resolvedSongTitle || 'Into You'} — ${resolvedSongArtist || 'Ariana Grande'}`}
+                    />
+
+                    {(resolvedLyricLine || resolvedPersonalLine) && (
+                      <div className="mt-2.5 space-y-1 border-t border-white/10 pt-2">
+                        {resolvedLyricLine && (
+                          <p className="font-display text-sm italic text-[#fae7be]">
+                            {resolvedLyricLine}
+                          </p>
+                        )}
+                        {resolvedPersonalLine && (
+                          <p className="text-[11px] leading-relaxed text-[#f6eee3]/80">
+                            {resolvedPersonalLine}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div className="mt-4 shrink-0 border-t border-[#8a6532]/25 pt-3.5 text-center">
@@ -292,7 +369,7 @@ export function FinalRoomOverlay() {
                       className="inline-flex items-center gap-1.5 rounded-full border border-[#8a6532]/45 bg-[#ede0c6] px-4 py-2 text-xs font-medium text-[#421020] transition hover:bg-[#e5d2af]"
                     >
                       <Music className="h-3.5 w-3.5 text-[#5b172e]" />
-                      {isCz ? 'Přehrát naši písničku' : 'Play our song'}
+                      {isCz ? cz.playOurSongButton : 'Play our song'}
                     </button>
                   )}
 
@@ -305,29 +382,6 @@ export function FinalRoomOverlay() {
                     {isCz ? cz.secretButtonLabel : finalRoom.secretButtonLabel}
                   </button>
                 </div>
-
-                {hasSpotifyTrack && songEmbedOpen && (
-                  <div className="relative mt-3 rounded-xl border border-[#8a6532]/35 bg-[#120d19] p-3 text-left text-[#f6eee3]">
-                    <button
-                      type="button"
-                      onClick={() => setSongEmbedOpen(false)}
-                      aria-label="Close song player"
-                      className="absolute right-2 top-2 rounded-full p-1 text-[#f6eee3]/70 hover:bg-white/10"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                    <iframe
-                      src={`https://open.spotify.com/embed/track/${encodeURIComponent(
-                        spotifyTrackId,
-                      )}?utm_source=generator&theme=0&autoplay=1`}
-                      width="100%"
-                      height="80"
-                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                      className="rounded-lg border-0 pr-6"
-                      title="Our Song on Spotify"
-                    />
-                  </div>
-                )}
               </div>
             </motion.div>
           ) : (

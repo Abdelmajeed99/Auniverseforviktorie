@@ -12,8 +12,9 @@ export interface PersonalDetailTag {
 export interface TimelineMilestoneItem {
   id: string;
   category: 'first-message' | 'first-game' | 'first-joke' | 'custom';
-  // TODO: Fill in the exact date (e.g., "November 24, 2026" or "24. listopadu 2026")
+  // TODO: Fill in the exact date (e.g., "November 24, 2026" and Czech optional dateCz)
   date: string;
+  dateCz?: string;
   titleEn: string;
   titleCz: string;
   storyEn: string;
@@ -38,66 +39,99 @@ export interface QuizQuestionItem {
 export const PERSONAL_MUSEUM_SLOTS = {
   chatScreenshot: {
     title: 'When a Quick Hello Forgot to End',
+    titleCz: 'Když obyčejné ahoj zapomnělo skončit',
     dateLabel: 'Late Evening · Cairo ↔ Czech Republic',
+    dateLabelCz: 'Pozdní večer · Káhira ↔ Česko',
     // TODO: Drop chat screenshot into public/memories/chat.jpg and set '/memories/chat.jpg'
     imageUrl: '',
     caption:
       'You meant to reply for two minutes, and I meant to sleep an hour earlier—and somehow neither of us wanted to be the one to close the chat.',
+    captionCz:
+      'Chtěla jsi odpovědět jen na dvě minutky a já chtěl jít o hodinu dřív spát — a nějak se ani jednomu z nás nechtělo chat zavřít.',
     handwrittenNote: 'One of those late-night chats I still smile scrolling back to.',
+    handwrittenNoteCz: 'Jeden z těch nočních rozhovorů, ke kterým se pořád rád s úsměvem vracím.',
   },
   insideJoke: {
     title: 'Our Unexplained Inside Joke',
+    titleCz: 'Náš nevysvětlitelný soukromý vtip',
     dateLabel: 'Exhibit II · Only Makes Sense to Us',
+    dateLabelCz: 'Exponát II · Dává smysl jen nám dvěma',
     // TODO: Optionally add an image in public/memories/joke.jpg and set '/memories/joke.jpg'
     imageUrl: '',
     // TODO: Replace caption & handwrittenNote with your real inside joke
     caption:
       'Nobody else would understand why a single random phrase can still make us laugh on the spot—and that is exactly why it belongs inside a frame.',
+    captionCz:
+      'Nikdo jiný by nepochopil, proč nás jediná náhodná věta dokáže hned rozesmát — a přesně proto patří do rámu.',
     handwrittenNote: 'Still one of my favorite jokes to bring up out of nowhere.',
+    handwrittenNoteCz: 'Pořád jeden z mých nejoblíbenějších vtipů, který vytáhnu zničehonic.',
   },
   favoriteSong: {
     title: 'Our Song Across the Miles',
+    titleCz: 'Naše písnička přes všechny kilometry',
     dateLabel: 'Nighttime Listening · Repeat',
+    dateLabelCz: 'Noční poslech · Naopak dokola',
     imageUrl: '',
-    // TODO: Fill in your song title, artist name, and Spotify track ID (from open.spotify.com/track/TRACK_ID)
-    songTitle: '',
-    songArtist: '',
-    spotifyTrackId: '',
-    // TODO: Replace with one lyric line and one personal line from you
-    lyricLine: '',
-    personalLine: 'Every time music plays like this late at night, the room immediately feels calmer.',
+    // TODO: Edit songTitle, songArtist, spotifyTrackId (from open.spotify.com/track/TRACK_ID), lyricLine, personalLine
+    songTitle: 'Into You',
+    songArtist: 'Ariana Grande',
+    spotifyTrackId: '49gRYU6hBWgSH2JVixGkJq',
+    lyricLine: '“I’m so into you, I can barely breathe.”',
+    personalLine:
+      'Whenever this plays late at night, the whole room instantly softens and feels like you.',
+    personalLineCz:
+      'Kdykoliv tahle písnička hraje pozdě večer, celý pokoj se ztiší a hned mi připomene tebe.',
     caption:
       'Some melodies stop belonging to a playlist and start belonging to one specific person.',
+    captionCz:
+      'Některé melodie přestanou patřit jen do playlistu a začnou patřit jednomu konkrétnímu člověku.',
     handwrittenNote: 'Saved here for every quiet evening across the miles.',
+    handwrittenNoteCz: 'Uloženo tady pro každý tichý večer přes celou mapu.',
   },
   wordsSheSaid: {
     title: 'Words You Said Offhandedly',
+    titleCz: 'Slova, která jsi jen tak pronesla',
     dateLabel: 'Preserved Word for Word',
+    dateLabelCz: 'Uchováno slovo od slova',
     imageUrl: '',
     // TODO: Put a real quote or sweet thing Viktorie said verbatim
     caption:
       'You dropped it into conversation like it was nothing special at all—meanwhile I remembered every word of it long after we said goodnight.',
+    captionCz:
+      'Pravděpodobně jsi to jen tak prohodila v rozhovoru — a já si každé slovo pamatoval ještě dlouho potom, co jsme si popřáli dobrou noc.',
     handwrittenNote: '“You somehow make ordinary evenings feel worth looking forward to.”',
+    handwrittenNoteCz: '„Nějak dokážeš zařídit, že se i na obyčejné večery těším.“',
   },
   photo: {
     title: 'A Photograph Worth Keeping',
+    titleCz: 'Fotografie, která stojí za uchování',
     dateLabel: 'Czech Republic · Sunlight & Lanterns',
+    dateLabelCz: 'Česká republika · Slunce a lucerny',
     // TODO: Drop a real photo into public/memories/photo.jpg and set '/memories/photo.jpg'
     imageUrl: '',
     // TODO: Write a short Polaroid caption in your own words
     polaroidCaption: 'A moment worth keeping forever ♡',
+    polaroidCaptionCz: 'Chvíle, která stojí za to navždy uchovat ♡',
     caption:
       'Kept as a Polaroid in a warm frame—a snapshot from your world that I could look at ten times and still notice something new to appreciate.',
+    captionCz:
+      'Uchováno jako polaroid v teplém rámečku — okamžik z tvého světa, na který bych se mohl dívat desetkrát a pokaždé na něm najdu něco nového.',
     handwrittenNote: 'My favorite kind of frame: simple, honest, and completely you.',
+    handwrittenNoteCz: 'Můj nejmilejší druh vzpomínky: jednoduchá, opravdová a úplně tvoje.',
   },
   littleDetail: {
     title: 'Small Things Remembered',
+    titleCz: 'Maličkosti, které si pamatuji',
     dateLabel: 'Curator’s Quiet Notes',
+    dateLabelCz: 'Tiché poznámky kurátora',
     imageUrl: '',
     // TODO: Add another tiny personal detail she told you
     caption:
       'Your birthday on March 5th. How your Czech days have their own quiet rhythm. The subtle things you share without realizing someone is truly listening.',
+    captionCz:
+      'Tvé narozeniny 5. března. Jak mají tvé české dny svůj vlastní klidný rytmus. Drobnosti, které řekneš jen tak, aniž bys tušila, že někdo opravdu poslouchá.',
     handwrittenNote: 'Remembering your little details was never work—it just happened naturally.',
+    handwrittenNoteCz: 'Pamatovat si tvoje maličkosti nikdy nebyla snaha — šlo to úplně samo.',
   },
 };
 
@@ -132,9 +166,33 @@ export const PERSONAL_GARDEN_DETAILS: Record<string, PersonalDetailTag[]> = {
   ],
 };
 
+export const PERSONAL_GARDEN_DETAILS_CZ: Record<string, PersonalDetailTag[]> = {
+  'flower-little-things': [
+    { label: 'České slovo, které si schovávám', value: 'Maličkosti — ty tvoje drobnosti' },
+    { label: 'Nejmilejší detail', value: 'Tvoje malé každodenní zprávy a klidné rituály' },
+  ],
+  'flower-her-smile': [
+    { label: 'Něco, co máš ráda', value: 'Klidná rána, teplý hrnek a jemná hudba' },
+    { label: 'Český dotek', value: 'Úsměv — přesně ten, který zůstane v hlavě' },
+  ],
+  'flower-her-personality': [
+    { label: 'Jedna z tvých jisker', value: 'Tvůj hravý humor a upřímný hlas' },
+    { label: 'Drobný zvyk', value: 'Jak lehce si všímáš věcí, které ostatní minou' },
+  ],
+  'flower-the-distance': [
+    { label: 'Místo, o kterém jsi mluvila', value: 'Praha a tvoje oblíbená tichá místa v Čechách' },
+    { label: 'Přes mapu', value: 'Káhirské nebe hledící směrem k českým hvězdám' },
+  ],
+  'flower-the-wish': [
+    { label: 'Moje malé české přání', value: 'Štěstí — klidné dny a jasná rána' },
+    { label: 'Vždy hodné uchování', value: 'Každý sen, který si potichu nosíš v sobě' },
+  ],
+};
+
 export const PERSONAL_POSTCARD_DETAILS = {
   // TODO: Customize place she mentioned and P.S. line
   placeMentioned: 'Beneath the northern evening stars · Bohemia',
+  placeMentionedCz: 'Pod severními večerními hvězdami · Čechy',
   czechGreetingTag: 'S láskou z druhé strany mapy',
   littlePsLine: 'P.S. Still thinking about that corner of the Czech Republic you told me about.',
 };
@@ -143,7 +201,7 @@ export const PERSONAL_POSTCARD_DETAILS = {
 // 3. PICK A PETAL (7 THINGS ABOUT HER + SURPRISE)
 // ----------------------------------------------------------------------------
 export const PERSONAL_PETAL_PAYOFF = {
-  // TODO: Edit these 7 short messages (7th is the surprise)
+  // TODO: Edit these 7 short messages in EN & CZ (7th is the surprise)
   sevenThings: [
     '1. How your humor turns ordinary minutes into my favorite part of the day.',
     '2. The quiet warmth in how you notice small details everyone else misses.',
@@ -152,6 +210,15 @@ export const PERSONAL_PETAL_PAYOFF = {
     '5. Your softness and thoughtfulness, even on noisy or tiring days.',
     '6. The calm comfort that comes just from talking with you late at night.',
     '7. Surprise: every single petal was already yours — and you are cherished far more than seven lines can say. ♡',
+  ],
+  sevenThingsCz: [
+    '1. Jak tvůj humor promění úplně obyčejné minuty v nejlepší část dne.',
+    '2. Tichá vřelost v tom, jak si všímáš maličkostí, které ostatní přehlédnou.',
+    '3. Jak upřímně a přirozeně zůstáváš pořád úplně sama sebou.',
+    '4. Tvůj smích — hlavně když tě něco nečekaně zaskočí.',
+    '5. Tvoje jemnost a pozornost, i když je kolem rušný nebo dlouhý den.',
+    '6. Klidný pocit bezpečí, který přijde jen z toho, že si spolu v noci píšeme.',
+    '7. Překvapení: každý z těch sedmi lístků už dávno patřil tobě — a znamenáš mnohem víc, než se vejde do sedmi vět. ♡',
   ],
   autoAdvanceDelaySeconds: 5,
 };
@@ -188,6 +255,7 @@ export const PERSONAL_TIMELINE = {
       category: 'first-message',
       // TODO: Fill in the exact date of your first message
       date: 'November 24, 2026',
+      dateCz: '24. listopadu 2026',
       titleEn: 'First Message',
       titleCz: 'První zpráva',
       storyEn:
@@ -200,6 +268,7 @@ export const PERSONAL_TIMELINE = {
       category: 'first-game',
       // TODO: Fill in the date of your first game together
       date: '',
+      dateCz: '',
       titleEn: 'First Game Together',
       titleCz: 'První společná hra',
       storyEn:
@@ -212,6 +281,7 @@ export const PERSONAL_TIMELINE = {
       category: 'first-joke',
       // TODO: Fill in the date of your first inside joke
       date: '',
+      dateCz: '',
       titleEn: 'First Inside Joke',
       titleCz: 'První společný vtip',
       storyEn:
@@ -359,13 +429,230 @@ export const PERSONAL_INTRO_EASTER_EGG = {
 };
 
 // ----------------------------------------------------------------------------
-// 11. CZECH TRANSLATIONS FOR POSTCARD & FINAL LETTER
+// 11. FULL CZECH DICTIONARY FOR EVERY CHAPTER & UI CHROME
 // ----------------------------------------------------------------------------
 export const CZECH_TRANSLATIONS = {
+  common: {
+    siteTitle: 'Viktorie — Vesmír stvořený pro tebe.',
+    tagline: 'Mezi tisícovkou hvězd jsem našel důvod vytvořit ještě jednu.',
+    birthDateDisplay: '5. března',
+    centralMessage:
+      'Na světě jsou miliardy lidí, ale nějak, uprostřed všeho toho hluku, jsem potkal někoho, díky komu můj svět působí trochu jinak. A tenhle malý vesmír? Ten jsem vytvořil pro tebe.',
+    loadingStepIn: 'Vstoupit do svitu hvězd',
+  },
+  nav: {
+    chaptersTitle: 'Kapitoly',
+    musicOn: 'Hudba zap.',
+    musicOff: 'Hudba vyp.',
+    sfxOn: 'Zvuky zap.',
+    sfxOff: 'Zvuky vyp.',
+    qualityCinematic: 'Filmová',
+    qualityBalanced: 'Vyvážená',
+    qualityLabel: 'Kvalita',
+    previous: 'Předchozí',
+    nextChapter: 'Další kapitola',
+    customShortFallback: 'Kapitola',
+    customFullFallback: 'Přidaná kapitola',
+    chapters: {
+      opening: { label: 'Obálka', shortLabel: 'Úvod' },
+      garden: { label: 'Zahrada maličkostí', shortLabel: 'Zahrada' },
+      constellation: { label: 'Obloha 5. března', shortLabel: '5. března' },
+      'pick-a-petal': { label: 'Utrhni lístek', shortLabel: 'Lístky' },
+      museum: { label: 'Muzeum vzpomínek', shortLabel: 'Muzeum' },
+      postcard: { label: 'Pohlednice z daleka', shortLabel: 'Pohlednice' },
+      'distance-map': { label: 'Z Káhiry do Prahy', shortLabel: 'Káhira ↔ Praha' },
+      timeline: { label: 'Náš příběh zatím', shortLabel: 'Příběh' },
+      quiz: { label: 'Jak dobře nás znáš?', shortLabel: 'Kvíz' },
+      'final-room': { label: 'Ještě jedna maličkost', shortLabel: 'Kniha' },
+    },
+  },
+  opening: {
+    chapterBadge: 'Kapitola I · Otevření',
+    sceneTitle: 'Svět, který na tebe čekal',
+    envelopeFrontTitle: 'Pro Viktorii.',
+    envelopeFrontSubtitle: 'Malé překvapení od někoho, kdo si myslí, že jsi docela výjimečná.',
+    breakSealButton: 'Rozlomit zlatou pečeť',
+    waxSealTitle: 'Zlatá vosková pečeť',
+    letterLines: [
+      'Než budeš pokračovat, měl bych ti asi něco říct.',
+      'Nevytvořil jsem tohle místo proto, že bych uměl popsat všechno, co cítím.',
+      'Vytvořil jsem ho proto, že samotná slova někdy nestačí.',
+      'Tak vítej ve svém malém vesmíru, Viktorie.',
+    ],
+    enterButtonText: 'Vstoupit do svého vesmíru ✧',
+    enterQuietlyButton: 'Vstoupit tiše bez hudby',
+    resealButton: 'Znovu zapečetit obálku',
+    closeModalAria: 'Zavřít tajný vzkaz',
+  },
+  garden: {
+    chapterBadgePrefix: 'Kapitola II',
+    bloomedWord: 'Rozkvetlo',
+    ofWord: 'z',
+    flowersWord: 'květin',
+    title: 'Zahrada maličkostí',
+    guideHint:
+      'Klikni na kteroukoli zářící květinu, tažením se rozhlédni nebo klikni na kamennou cestu a dojdi blíž.',
+    distanceFrom: 'Káhira · Egypt',
+    distanceTo: 'Česká republika',
+    hearChime: 'Přehrát tón květu',
+    keepWandering: 'Procházet se dál',
+    nextFlower: 'Další květina',
+    closeAria: 'Zavřít vzkaz květiny',
+    allBloomedHint: 'Každý květ v zahradě se pro tebe otevřel.',
+    defaultHint: 'Kliknutím na louku se projdi, tažením se rozhlédni nebo klepni na květinu.',
+    lookUpCta: 'Vzhlédnout k obloze 5. března',
+    flowers: {
+      'flower-little-things': {
+        title: 'Květina I — Maličkosti',
+        shortTitle: 'Maličkosti',
+        subtitle: 'Rosa Rubiginosa · Sametová vínová růže',
+        message: [
+          'Většina dní se skládá z úplně obyčejných hodin — dokud jedna malá chvíle potichu nezmění náladu celého odpoledne.',
+          'Krátká odpověď, když bylo kolem rušno. Letmá myšlenka, o kterou ses podělila. Drobný detail, který sis ani neuvědomila.',
+          'Nejspíš nad takovými maličkostmi vůbec nepřemýšlíš. Přesto mají ve zvyku udělat z obyčejného dne něco o dost světlejšího.',
+        ],
+      },
+      'flower-her-smile': {
+        title: 'Květina II — Tvůj úsměv',
+        shortTitle: 'Tvůj úsměv',
+        subtitle: 'Paeonia Lactiflora · Pudrová pivoňka',
+        message: [
+          'Někteří lidé v sobě nosí vřelost stejně, jako večerní lucerny nesou světlo — ne hlasitě, jen dost vytrvale na to, aby všechno kolem vypadalo laskavěji.',
+          'Na tom, jak se kolem tebe objevuje radost, je něco odzbrojujícím způsobem opravdového. Nic hraného, nic naučeného.',
+          'Vědět, že ti přes tvář přeběhl aspoň malý úsměv, třeba jen na pět vteřin, bohatě stačí jako důvod tohle všechno postavit.',
+        ],
+      },
+      'flower-her-personality': {
+        title: 'Květina III — Tvoje osobnost',
+        shortTitle: 'Tvoje osobnost',
+        subtitle: 'Iris Bohemica · Levandulový hvězdný kosatec',
+        message: [
+          'Je zvláštní kouzlo v někom, kdo je bez jakýchkoli příkras úplně sám sebou — tvůj humor, pohotové myšlenky, malé zvyky, i způsob, jakým vyprávíš příběh.',
+          'Není to žádná jediná dramatická vlastnost. Je to vzácné spojení jemnosti a jiskry, důvtipu a skutečné laskavosti v jednom člověku.',
+          'Nikdy neupravuj ty drobné kousky toho, kým jsi. Právě ony jsou na tobě to nejhezčí.',
+        ],
+      },
+      'flower-the-distance': {
+        title: 'Květina IV — Dálka mezi námi',
+        shortTitle: 'Dálka mezi námi',
+        subtitle: 'Nelumbo Noctis · Půlnoční lotos kompasu',
+        message: [
+          'Jiné země. Jiné nebe. Dva docela jiné světy. A přesto se naše cesty nějak protnuly.',
+          'Někde pod dávnými pouštními hvězdami a někde pod českými věžemi se dvě úplně oddělené časové osy rozhodly přiblížit jedna k druhé.',
+          'Zeměpis měří kilometry — ale nikdy to, jak přirozeně si dva lidé dokážou rozumět.',
+        ],
+      },
+      'flower-the-wish': {
+        title: 'Květina V — Přání',
+        shortTitle: 'Přání',
+        subtitle: 'Lilium Lunaris · Krémová a zlatá měsíční lilie',
+        message: [
+          'Přeji ti, aby ti život dal tisíc důvodů k úsměvu. A abys nikdy nezapomněla, jak moc si zasloužíš být šťastná.',
+          'Nejen ve výjimečné dny a ne jen tehdy, když je obloha bez mráčku — ale i v tichých ránech, nečekaných dobrodružstvích a v každé další kapitole, která na tebe teprve čeká.',
+        ],
+      },
+    } as Record<string, { title: string; shortTitle: string; subtitle: string; message: string[] }>,
+  },
+  constellation: {
+    chapterBadge: 'Kapitola III · Věnování noční obloze',
+    title: 'Souhvězdí 5. března',
+    awakenedTemplate: (lit: number, total: number) => `Rozsvíceno ${lit} z ${total} hvězd`,
+    subtitle: 'Dotkni se každé hvězdy na noční obloze a probuď, co patří 5. březnu.',
+    connectedBadge: 'Souhvězdí propojeno',
+    revealHeadline: '5. března. Ten den začal být svět o trochu zajímavější.',
+    continueButton: 'Pokračovat k trhání lístků',
+    connectRemaining: 'Propojit všechny zbývající hvězdy ✧',
+    emptyHint: 'Klikni na kteroukoli zářící hvězdu na noční obloze a odhal její vzkaz.',
+    stars: {
+      'star-1': {
+        label: 'Hvězda I · Podstata',
+        message: 'Hvězda za každou maličkost, která z tebe dělá Viktorii.',
+      },
+      'star-2': {
+        label: 'Hvězda II · Smích',
+        message: 'Hvězda za každý tvůj smích.',
+      },
+      'star-3': {
+        label: 'Hvězda III · Rozhovory',
+        message: 'Hvězda za všechny nečekané rozhovory.',
+      },
+      'star-4': {
+        label: 'Hvězda IV · Zítřky',
+        message: 'Hvězda za všechno krásné, co na tebe teprve čeká.',
+      },
+      'star-5': {
+        label: 'Hvězda V · Vřelost',
+        message: 'Hvězda za tichou vřelost, kterou kolem sebe zanecháváš aniž by ses o ni snažila.',
+      },
+      'star-6': {
+        label: 'Hvězda VI · Dálka',
+        message: 'Hvězda pro dvě různá nebe pod stejným měsíčním světlem.',
+      },
+      'star-7': {
+        label: 'Hvězda VII · Srdce',
+        message: 'Hvězda pro 5. březen — tichý začátek někoho úžasného.',
+      },
+    } as Record<string, { label: string; message: string }>,
+  },
+  pickAPetal: {
+    chapterBadge: 'Kapitola IV · Malá tichá hra',
+    title: 'Utrhni lístek',
+    subtitle: 'Tichá květinka čeká v měsíčním svitu. Utrhni jeden okvětní lístek po druhém.',
+    remainingLabel: (remaining: number) =>
+      remaining > 0
+        ? `Zbývá ${remaining} ${remaining === 1 ? 'okvětní lístek' : remaining <= 4 ? 'okvětní lístky' : 'okvětních lístků'}`
+        : 'Všechny okvětní lístky tiše dopadly',
+    finalBadge: '7. lístek · Poslední překvapení',
+    autoAdvance: (sec: number) =>
+      `Jemně tě provádím do Muzea vzpomínek za ${sec} s...`,
+    stayButton: 'Ještě chvilku zůstat',
+    visitMuseumButton: 'Navštívit Muzeum vzpomínek',
+    replayLabel: 'Nechat lístky znovu vykvést',
+    petalCounter: (current: number, total: number) => `Lístek ${current} z ${total}`,
+    emptyPrompt: 'Klikni přímo na okvětní lístek na květině — nebo utrhni jeden dole.',
+    pickButton: 'Utrhnout lístek',
+    petalLines: [
+      'Myslí na tebe.',
+      'Doufá, že jsi měla hezký den.',
+      'Rád slyší, když se směješ.',
+      'Přeje si, aby ti právě teď vykouzlil úsměv.',
+      'Myslí si, že jsi docela úžasná.',
+      'Postavil celý tenhle web místo toho, aby spal.',
+    ],
+    finalLine: 'No... myslím, že oba víme, co si tahle květina myslí.',
+  },
+  museum: {
+    chapterBadge: 'Kapitola V · Soukromý archiv',
+    title: 'Malé muzeum vzpomínek',
+    subtitle: 'Malá soukromá galerie věcí, které stojí za to uchovat. Otevři kterýkoli rám jako staré fotoalbum.',
+    allFrames: 'Všechny rámy',
+    openPolaroid: 'Otevřít polaroid',
+    reopenPolaroid: 'Znovu otevřít polaroid',
+    openFrame: 'Otevřít stránku vzpomínky',
+    reopenFrame: 'Znovu otevřít stránku',
+    continueButton: 'Další: Pohlednice z daleka',
+    closeAria: 'Zavřít fotoalbum',
+    closeButton: 'Zavřít stránku alba',
+    songReserveSub: 'Uloženo pro náš soundtrack',
+    chimeButton: 'Zvonkohra ♪',
+    categories: {
+      photo: 'Fotografie',
+      conversation: 'Rozhovor',
+      'inside-joke': 'Náš vtip',
+      'favorite-song': 'Oblíbená písnička',
+      'funny-moment': 'Vtipná chvíle',
+      quote: 'Slova, která jsi řekla',
+      detail: 'Maličkost',
+    },
+  },
   postcard: {
     chapterBadge: 'Kapitola VI · Dopis z daleka',
     title: 'Pohlednice z daleka',
     subtitle: 'Posláno přes míle a časová pásma — otoč pohlednici, ať si přečteš zadní stranu.',
+    frontLocationLabel: 'ČECHY · POD STEJNÝM MĚSÍCEM',
+    postmarkRoute: 'KÁHIRA ✈ PRAHA',
+    airmailStamp: 'LETECKY',
+    addressLines: ['Slečna Viktorie', 'Česká republika', 'Pod severními večerními hvězdami · Čechy'],
     frontCaption: 'Pozdravy pod noční oblohou',
     turnCard: 'Otočit pohlednici',
     flipBack: 'Zobrazit přední stranu',
@@ -405,9 +692,15 @@ export const CZECH_TRANSLATIONS = {
     ],
     letterClosing: 'Se vší náklonností.',
     bottomLine: 'Vytvořeno s láskou, jen pro Viktorii. ♡',
+    playOurSongButton: 'Přehrát naši písničku',
     secretButtonLabel: 'Ještě jedno tajemství...',
     secretRevealLine: 'Někteří lidé si zaslouží květiny. Ty jsi dostala celý vesmír.',
     rereadButton: 'Přečíst si dopis znovu',
     returnOpeningButton: 'Zpět na začátek',
+  },
+  customScene: {
+    addedChapterBadge: 'Přidaná kapitola',
+    revealKeepsake: 'Odhalit vzpomínku kapitoly',
+    continueJourney: 'Pokračovat dál',
   },
 };

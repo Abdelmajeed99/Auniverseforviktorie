@@ -45,8 +45,9 @@ export function TimelineScene() {
 
           {PERSONAL_TIMELINE.items.map((item, idx) => {
             const Icon = getIcon(item.category);
-            const displayDate = item.date.trim()
-              ? item.date.trim()
+            const rawDate = isCz ? (item.dateCz?.trim() || item.date.trim()) : item.date.trim();
+            const displayDate = rawDate
+              ? rawDate
               : isCz
                 ? 'Chvíle uchovaná v paměti'
                 : 'A moment kept by heart';

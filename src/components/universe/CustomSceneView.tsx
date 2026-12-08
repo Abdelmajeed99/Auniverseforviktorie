@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles } from 'lucide-react';
-import type { CustomSceneItem } from '../../config/universeConfig';
+import { CZECH_TRANSLATIONS, type CustomSceneItem } from '../../config/universeConfig';
 import { useUniverseStore } from '../../state/useUniverseStore';
 import { loadMediaDataUrl } from '../../utils/mediaStorage';
 import { universeAudio } from '../../audio/UniverseAudio';
 
 export function CustomSceneView({ scene }: { scene: CustomSceneItem }) {
+  const language = useUniverseStore((s) => s.language);
   const goToNextChapter = useUniverseStore((s) => s.goToNextChapter);
   const [imageSrc, setImageSrc] = useState<string | null>(scene.imageUrl ?? null);
   const [keepsakeShown, setKeepsakeShown] = useState(false);
+
+  const isCz = language === 'cz';
+  const cz = CZECH_TRANSLATIONS.customScene;
 
   useEffect(() => {
     let active = true;
@@ -42,7 +46,7 @@ export function CustomSceneView({ scene }: { scene: CustomSceneItem }) {
           className="text-center text-[11px] tracking-[0.28em] uppercase"
           style={{ color: scene.accentColor || '#7f5336' }}
         >
-          {scene.badge || 'Added Chapter'}
+          {scene.badge || (isCz ? cz.addedChapterBadge : 'Added Chapter')}
         </p>
         <h2 className="font-display mt-1 text-center text-3xl italic text-[#381421] sm:text-4xl">
           {scene.title}
@@ -85,7 +89,7 @@ export function CustomSceneView({ scene }: { scene: CustomSceneItem }) {
                 className="inline-flex items-center gap-1.5 rounded-full border border-[#8a6532]/40 px-4 py-1.5 text-xs text-[#4b2d22] hover:bg-[#8a6532]/10"
               >
                 <Sparkles className="h-3.5 w-3.5 text-[#a97635]" />
-                Reveal Chapter Keepsake
+                {isCz ? cz.revealKeepsake : 'Reveal Chapter Keepsake'}
               </button>
             )}
           </div>
@@ -97,7 +101,7 @@ export function CustomSceneView({ scene }: { scene: CustomSceneItem }) {
             onClick={goToNextChapter}
             className="inline-flex items-center gap-2 rounded-full bg-[#421020] px-6 py-2 text-xs text-[#fae8c0] hover:bg-[#5c162d]"
           >
-            Continue Journey <ArrowRight className="h-3.5 w-3.5" />
+            {isCz ? cz.continueJourney : 'Continue Journey'} <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
       </motion.div>

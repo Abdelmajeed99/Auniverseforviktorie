@@ -160,7 +160,7 @@ export function CairoToPragueScene() {
               fontFamily="Cormorant Garamond, Georgia, serif"
               fontStyle="italic"
             >
-              Cairo · 30.0°N
+              {isCz ? 'Káhira · 30.0°N' : 'Cairo · 30.0°N'}
             </text>
 
             {/* Prague Marker */}

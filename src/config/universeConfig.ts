@@ -2,6 +2,7 @@ import {
   PERSONAL_CAIRO_PRAGUE,
   PERSONAL_ENDING_REPLY,
   PERSONAL_GARDEN_DETAILS,
+  PERSONAL_GARDEN_DETAILS_CZ,
   PERSONAL_INTRO_EASTER_EGG,
   PERSONAL_MUSEUM_SLOTS,
   PERSONAL_PETAL_PAYOFF,
@@ -18,6 +19,7 @@ export {
   PERSONAL_CAIRO_PRAGUE,
   PERSONAL_ENDING_REPLY,
   PERSONAL_GARDEN_DETAILS,
+  PERSONAL_GARDEN_DETAILS_CZ,
   PERSONAL_INTRO_EASTER_EGG,
   PERSONAL_MUSEUM_SLOTS,
   PERSONAL_PETAL_PAYOFF,
@@ -326,7 +328,7 @@ export const CHAPTER_META: Record<
 };
 
 export const DEFAULT_UNIVERSE_CONFIG: UniverseConfig = {
-  version: 3,
+  version: 4,
   siteTitle: 'Viktorie — A Universe Made for You.',
   tagline: 'Somewhere between a thousand stars, I found a reason to create one more.',
   centralMessage:

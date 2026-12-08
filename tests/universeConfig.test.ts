@@ -6,6 +6,7 @@ import {
   PERSONAL_CAIRO_PRAGUE,
   PERSONAL_ENDING_REPLY,
   PERSONAL_GARDEN_DETAILS,
+  PERSONAL_GARDEN_DETAILS_CZ,
   PERSONAL_INTRO_EASTER_EGG,
   PERSONAL_MUSEUM_SLOTS,
   PERSONAL_PETAL_PAYOFF,
@@ -148,9 +149,19 @@ describe('Viktorie — A Universe Made for You config & store', () => {
     expect(useUniverseStore.getState().language).toBe('cz');
     expect(CHAPTER_META.constellation.shortLabel).toBe('March 5th');
     expect(Object.keys(PERSONAL_MUSEUM_SLOTS)).toHaveLength(6);
-    expect(PERSONAL_MUSEUM_SLOTS.favoriteSong.songArtist).not.toContain('Put Artist Here');
+    expect(PERSONAL_MUSEUM_SLOTS.favoriteSong.songTitle).toBe('Into You');
+    expect(PERSONAL_MUSEUM_SLOTS.favoriteSong.songArtist).toBe('Ariana Grande');
+    expect(PERSONAL_MUSEUM_SLOTS.favoriteSong.spotifyTrackId).toBe('49gRYU6hBWgSH2JVixGkJq');
+    expect(PERSONAL_MUSEUM_SLOTS.favoriteSong.lyricLine).toBeTruthy();
+    expect(PERSONAL_MUSEUM_SLOTS.favoriteSong.personalLine).toBeTruthy();
     expect(Object.keys(PERSONAL_GARDEN_DETAILS)).toHaveLength(5);
+    expect(Object.keys(PERSONAL_GARDEN_DETAILS_CZ)).toHaveLength(5);
     expect(PERSONAL_PETAL_PAYOFF.sevenThings).toHaveLength(7);
+    expect(PERSONAL_PETAL_PAYOFF.sevenThingsCz).toHaveLength(7);
+    expect(CZECH_TRANSLATIONS.opening.letterLines).toHaveLength(4);
+    expect(Object.keys(CZECH_TRANSLATIONS.garden.flowers)).toHaveLength(5);
+    expect(CZECH_TRANSLATIONS.pickAPetal.petalLines).toHaveLength(6);
+    expect(CZECH_TRANSLATIONS.museum.categories['favorite-song']).toBe('Oblíbená písnička');
     expect(CZECH_TRANSLATIONS.postcard.letterParagraphs.length).toBeGreaterThanOrEqual(4);
     expect(CZECH_TRANSLATIONS.finalRoom.letterSalutation).toBe('Milá Viktorie,');
     expect(PERSONAL_TALKING_COUNTER.startDateIso).toContain('2026-11-24');

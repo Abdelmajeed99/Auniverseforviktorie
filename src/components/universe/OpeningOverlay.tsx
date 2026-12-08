@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Music2, Sparkles, X } from 'lucide-react';
-import { PERSONAL_INTRO_EASTER_EGG } from '../../config/universeConfig';
+import { CZECH_TRANSLATIONS, PERSONAL_INTRO_EASTER_EGG } from '../../config/universeConfig';
 import { useUniverseStore } from '../../state/useUniverseStore';
 import { universeAudio } from '../../audio/UniverseAudio';
 
@@ -21,6 +21,7 @@ export function OpeningOverlay() {
   const [easterEggOpen, setEasterEggOpen] = useState(false);
 
   const isCz = language === 'cz';
+  const cz = CZECH_TRANSLATIONS.opening;
 
   const handleWaxSealCrestTap = () => {
     const next = sealTaps + 1;
@@ -65,10 +66,10 @@ export function OpeningOverlay() {
         className="text-center"
       >
         <p className="text-[11px] tracking-[0.28em] uppercase text-[#d6b16b]/85">
-          Chapter I · Opening
+          {isCz ? cz.chapterBadge : 'Chapter I · Opening'}
         </p>
         <h1 className="font-display mt-1 text-2xl italic tracking-wide text-[#f6eee3] drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)] sm:text-4xl">
-          “{opening.sceneTitle}”
+          “{isCz ? cz.sceneTitle : opening.sceneTitle}”
         </h1>
       </motion.div>
 
@@ -87,17 +88,17 @@ export function OpeningOverlay() {
               <button
                 type="button"
                 onClick={handleWaxSealCrestTap}
-                title="Golden Wax Seal Crest"
-                aria-label="Golden Wax Seal Crest"
+                title={isCz ? cz.waxSealTitle : 'Golden Wax Seal Crest'}
+                aria-label={isCz ? cz.waxSealTitle : 'Golden Wax Seal Crest'}
                 className="gold-wax-seal mx-auto mb-2.5 flex h-10 w-10 items-center justify-center rounded-full font-display text-sm font-bold text-[#2c1908] transition hover:scale-105 active:scale-95"
               >
                 V
               </button>
               <p className="font-hand text-2xl text-[#f7e7c4] sm:text-3xl">
-                {opening.envelopeFrontTitle}
+                {isCz ? cz.envelopeFrontTitle : opening.envelopeFrontTitle}
               </p>
               <p className="mt-1.5 text-sm italic leading-relaxed text-[#f6eee3]/85 sm:text-base">
-                {opening.envelopeFrontSubtitle}
+                {isCz ? cz.envelopeFrontSubtitle : opening.envelopeFrontSubtitle}
               </p>
 
               <button
@@ -106,7 +107,7 @@ export function OpeningOverlay() {
                 className="gold-wax-seal mt-4 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#2c1908] transition hover:scale-[1.03] active:scale-[0.98]"
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                Break the Golden Wax Seal
+                {isCz ? cz.breakSealButton : 'Break the Golden Wax Seal'}
               </button>
             </motion.div>
           ) : (
@@ -122,8 +123,8 @@ export function OpeningOverlay() {
                 <button
                   type="button"
                   onClick={handleWaxSealCrestTap}
-                  title="Golden Wax Seal Crest"
-                  aria-label="Golden Wax Seal Crest"
+                  title={isCz ? cz.waxSealTitle : 'Golden Wax Seal Crest'}
+                  aria-label={isCz ? cz.waxSealTitle : 'Golden Wax Seal Crest'}
                   className="gold-wax-seal flex h-8 w-8 items-center justify-center rounded-full font-display text-xs font-bold text-[#2c1908] transition hover:scale-110 active:scale-95"
                 >
                   V
@@ -132,13 +133,13 @@ export function OpeningOverlay() {
               </div>
 
               <div className="font-hand space-y-2 text-center text-xl leading-snug text-[#2f1a1f] sm:text-2xl">
-                {opening.letterLines.map((line, i) => (
+                {(isCz ? cz.letterLines : opening.letterLines).map((line, i) => (
                   <p key={i}>{line}</p>
                 ))}
               </div>
 
               <p className="mt-4 border-t border-[#8a6532]/20 pt-3 text-center text-xs italic leading-relaxed text-[#5c3c42]/85">
-                “{centralMessage}”
+                “{isCz ? CZECH_TRANSLATIONS.common.centralMessage : centralMessage}”
               </p>
 
               <div className="mt-4 flex flex-col items-center gap-2">
@@ -147,7 +148,7 @@ export function OpeningOverlay() {
                   onClick={() => handleEnterUniverse(true)}
                   className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#421020] via-[#5e172d] to-[#421020] px-7 py-2.5 font-display text-lg italic tracking-wide text-[#f9e7be] shadow-[0_12px_32px_rgba(66,16,32,0.45)] ring-1 ring-[#d6b16b]/55 transition hover:scale-[1.03] hover:shadow-[0_14px_38px_rgba(214,177,107,0.3)]"
                 >
-                  {opening.enterButtonText}
+                  {isCz ? cz.enterButtonText : opening.enterButtonText}
                 </button>
 
                 <div className="flex flex-wrap items-center justify-center gap-4">
@@ -158,7 +159,7 @@ export function OpeningOverlay() {
                       className="inline-flex items-center gap-1.5 text-xs text-[#6e4a35]/85 transition hover:text-[#421020]"
                     >
                       <Music2 className="h-3.5 w-3.5" />
-                      Enter quietly without music
+                      {isCz ? cz.enterQuietlyButton : 'Enter quietly without music'}
                     </button>
                   )}
 
@@ -167,7 +168,7 @@ export function OpeningOverlay() {
                     onClick={() => markEnvelopeOpened(false)}
                     className="text-[11px] text-[#6e4a35]/70 underline-offset-4 transition hover:text-[#421020] hover:underline"
                   >
-                    Re-seal envelope
+                    {isCz ? cz.resealButton : 'Re-seal envelope'}
                   </button>
                 </div>
               </div>
@@ -196,7 +197,7 @@ export function OpeningOverlay() {
               <button
                 type="button"
                 onClick={() => setEasterEggOpen(false)}
-                aria-label="Close hidden note"
+                aria-label={isCz ? cz.closeModalAria : 'Close hidden note'}
                 className="absolute right-3 top-3 rounded-full p-1.5 text-[#5c3a32]/75 hover:bg-[#8a6532]/15"
               >
                 <X className="h-4 w-4" />

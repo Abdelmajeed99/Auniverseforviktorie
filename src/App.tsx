@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CZECH_TRANSLATIONS } from './config/universeConfig';
 import {
   applyThemeCssVariables,
   useUniverseStore,
@@ -39,6 +40,7 @@ function isWebGLSupported(): boolean {
 
 function ViktorieUniverseExperience() {
   const config = useUniverseStore((s) => s.config);
+  const language = useUniverseStore((s) => s.language);
   const chapter = useUniverseStore((s) => s.progress.currentChapter);
   const setLoaded = useUniverseStore((s) => s.setLoaded);
   const setCreatorOpen = useUniverseStore((s) => s.setCreatorOpen);
@@ -50,14 +52,14 @@ function ViktorieUniverseExperience() {
   // Sync theme CSS variables, document title, audio preset, and ?creator=1 / shortcut
   useEffect(() => {
     applyThemeCssVariables(config.theme);
-    document.title = config.siteTitle;
+    document.title = language === 'cz' ? CZECH_TRANSLATIONS.common.siteTitle : config.siteTitle;
     void universeAudio.setAudioConfig({
       themePreset: config.audio.themePreset,
       customAudioDataId: config.audio.customAudioDataId,
       customAudioUrl: config.audio.customAudioUrl,
       ambientRainLevel: config.audio.ambientRainLevel,
     });
-  }, [config]);
+  }, [config, language]);
 
   useEffect(() => {
     if (!hasWebGL) {

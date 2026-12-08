@@ -76,7 +76,7 @@ export function PostcardScene() {
               handleFlip();
             }
           }}
-          aria-label="Interactive 3D postcard — click to turn over"
+          aria-label={isCz ? 'Interaktivní 3D pohlednice — kliknutím ji otoč' : 'Interactive 3D postcard — click to turn over'}
           className="preserve-3d relative min-h-[500px] w-full cursor-pointer sm:min-h-[455px]"
         >
           {/* FRONT SIDE — Illustrated European / Czech Republic Landscape */}
@@ -189,7 +189,7 @@ export function PostcardScene() {
               {/* Vintage Postage Stamp & Postmark Overlay */}
               <div className="absolute right-4 top-4 flex items-center gap-3">
                 <div className="hidden items-center gap-1.5 rounded-full border border-[#f5dfa9]/40 bg-[#080b1a]/65 px-3 py-1 text-[10px] tracking-[0.2em] uppercase text-[#f5dfa9] sm:flex">
-                  <span>{postcard.postmarkRoute}</span>
+                  <span>{isCz ? cz.postmarkRoute : postcard.postmarkRoute}</span>
                 </div>
                 <div className="flex flex-col items-center rounded border-2 border-dashed border-[#f3deb3]/75 bg-[#4a1223]/90 px-2.5 py-2 text-center shadow-lg">
                   <Stamp className="h-4 w-4 text-[#e9c47c]" />
@@ -203,7 +203,7 @@ export function PostcardScene() {
               <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/80 via-black/45 to-transparent px-5 pb-4 pt-10">
                 <div>
                   <p className="text-[10px] tracking-[0.28em] uppercase text-[#e4c382]">
-                    {postcard.frontLocationLabel}
+                    {isCz ? cz.frontLocationLabel : postcard.frontLocationLabel}
                   </p>
                   <p className="font-display text-xl italic text-[#f6eee3] sm:text-2xl">
                     {isCz ? cz.frontCaption : 'Greetings across the night sky'}
@@ -250,16 +250,18 @@ export function PostcardScene() {
             <div className="flex flex-col justify-between sm:col-span-5 sm:pl-2">
               <div className="flex items-start justify-between">
                 <span className="rounded-full border border-[#8a6532]/35 px-2.5 py-1 text-[9px] tracking-[0.2em] uppercase text-[#7f5336]">
-                  {postcard.postmarkRoute}
+                  {isCz ? cz.postmarkRoute : postcard.postmarkRoute}
                 </span>
                 <div className="flex h-14 w-12 flex-col items-center justify-center border-2 border-dashed border-[#8a6532]/55 bg-[#421020]/90 p-1 text-center text-[#f6eee3]">
                   <span className="text-[8px] tracking-wider">05·03</span>
-                  <span className="mt-0.5 text-[7px] text-[#e6c278]">AIRMAIL</span>
+                  <span className="mt-0.5 text-[7px] text-[#e6c278]">
+                    {isCz ? cz.airmailStamp : 'AIRMAIL'}
+                  </span>
                 </div>
               </div>
 
               <div className="my-6 space-y-3">
-                {postcard.addressLines.map((line, i) => (
+                {(isCz ? cz.addressLines : postcard.addressLines).map((line, i) => (
                   <div
                     key={i}
                     className="font-hand border-b border-[#8a6532]/30 pb-1 text-2xl text-[#361d22]"

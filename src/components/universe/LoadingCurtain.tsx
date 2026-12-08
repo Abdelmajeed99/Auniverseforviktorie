@@ -1,12 +1,16 @@
 import { AnimatePresence, motion } from 'framer-motion';
+import { CZECH_TRANSLATIONS } from '../../config/universeConfig';
 import { useUniverseStore } from '../../state/useUniverseStore';
 
 export function LoadingCurtain() {
   const isLoaded = useUniverseStore((s) => s.isLoaded);
   const progress = useUniverseStore((s) => s.loadingProgress);
+  const language = useUniverseStore((s) => s.language);
   const siteTitle = useUniverseStore((s) => s.config.siteTitle);
   const tagline = useUniverseStore((s) => s.config.tagline);
   const setLoaded = useUniverseStore((s) => s.setLoaded);
+
+  const isCz = language === 'cz';
 
   return (
     <AnimatePresence>
@@ -69,10 +73,10 @@ export function LoadingCurtain() {
           </motion.div>
 
           <h1 className="font-display max-w-xl text-2xl italic tracking-wide text-[#f6eee3] sm:text-4xl">
-            {siteTitle}
+            {isCz ? CZECH_TRANSLATIONS.common.siteTitle : siteTitle}
           </h1>
           <p className="mt-3 max-w-md text-sm italic leading-relaxed text-[#d6b16b]/90 sm:text-base">
-            “{tagline}”
+            “{isCz ? CZECH_TRANSLATIONS.common.tagline : tagline}”
           </p>
 
           {/* Progress filament */}
@@ -93,7 +97,7 @@ export function LoadingCurtain() {
             onClick={() => setLoaded(true)}
             className="mt-6 text-xs tracking-[0.2em] uppercase text-[#f6eee3]/55 underline-offset-4 transition hover:text-[#d6b16b] hover:underline"
           >
-            Step into the starlight
+            {isCz ? CZECH_TRANSLATIONS.common.loadingStepIn : 'Step into the starlight'}
           </button>
         </motion.div>
       )}
