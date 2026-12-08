@@ -129,9 +129,11 @@ function VintageMotifArt({
 
 function MemoryImageDisplay({ memory }: { memory: MemoryFrameItem }) {
   const [resolvedUrl, setResolvedUrl] = useState<string | null>(memory.imageUrl ?? null);
+  const [imgFailed, setImgFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
+    setImgFailed(false);
     if (memory.imageUrl) {
       setResolvedUrl(memory.imageUrl);
       return;
@@ -148,11 +150,12 @@ function MemoryImageDisplay({ memory }: { memory: MemoryFrameItem }) {
     };
   }, [memory.imageDataId, memory.imageUrl]);
 
-  if (resolvedUrl) {
+  if (resolvedUrl && !imgFailed) {
     return (
       <img
         src={resolvedUrl}
         alt={memory.title}
+        onError={() => setImgFailed(true)}
         className="h-full w-full object-cover"
       />
     );
@@ -379,28 +382,64 @@ export function MemoryMuseumScene() {
                     {activeMemory.caption}
                   </p>
 
-                  {activeMemory.category === 'favorite-song' && (activeMemory.songTitle || activeMemory.songArtist) && (
-                    <div className="mt-4 flex items-center justify-between rounded-xl border border-[#8a6532]/30 bg-[#eadbc0]/75 px-4 py-3">
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#421020] text-[#f9e7be]">
-                          <Music className="h-4 w-4" />
+                  {activeMemory.category === 'favorite-song' && (
+                    <div className="mt-4 space-y-3 rounded-xl border border-[#8a6532]/30 bg-[#eadbc0]/75 p-4">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#421020] text-[#f9e7be]">
+                            <Music className="h-4 w-4" />
+                          </div>
+                          <div>
+                            <p className="text-xs font-semibold text-[#3a1620]">
+                              {activeMemory.songTitle || 'Our Song'}
+                            </p>
+                            <p className="text-[11px] text-[#6a4638]">
+                              {activeMemory.songArtist || 'Soundtrack'}
+                            </p>
+                          </div>
                         </div>
-                        <div>
-                          <p className="text-xs font-semibold text-[#3a1620]">
-                            {activeMemory.songTitle || 'Unnamed Song'}
-                          </p>
-                          <p className="text-[11px] text-[#6a4638]">
-                            {activeMemory.songArtist || 'Soundtrack'}
-                          </p>
-                        </div>
+                        <button
+                          type="button"
+                          onClick={() => universeAudio.playFlowerBloom('music-box')}
+                          className="rounded-full border border-[#8a6532]/35 px-3 py-1 text-[11px] text-[#421020] hover:bg-[#421020]/10"
+                        >
+                          Chime ♪
+                        </button>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => universeAudio.playFlowerBloom('music-box')}
-                        className="rounded-full border border-[#8a6532]/35 px-3 py-1 text-[11px] text-[#421020] hover:bg-[#421020]/10"
-                      >
-                        Chime ♪
-                      </button>
+
+                      {activeMemory.spotifyTrackId ? (
+                        <iframe
+                          src={`https://open.spotify.com/embed/track/${encodeURIComponent(
+                            activeMemory.spotifyTrackId,
+                          )}?utm_source=generator&theme=0`}
+                          width="100%"
+                          height="152"
+                          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                          loading="lazy"
+                          className="rounded-xl border-0"
+                          title={activeMemory.songTitle || 'Spotify Track'}
+                        />
+                      ) : (
+                        <div className="rounded-lg border border-dashed border-[#8a6532]/35 bg-[#f7edd9]/70 px-3 py-2.5 text-[11px] text-[#6b4834]">
+                          Spotify player ready — paste your <code className="font-mono">spotifyTrackId</code> into{' '}
+                          <code className="font-mono">PERSONAL_MUSEUM_SLOTS.favoriteSong</code>.
+                        </div>
+                      )}
+
+                      {(activeMemory.lyricLine || activeMemory.personalLine) && (
+                        <div className="space-y-1 border-t border-[#8a6532]/20 pt-2.5">
+                          {activeMemory.lyricLine && (
+                            <p className="font-display text-base italic text-[#421020]">
+                              {activeMemory.lyricLine}
+                            </p>
+                          )}
+                          {activeMemory.personalLine && (
+                            <p className="text-xs leading-relaxed text-[#4f2e2b]">
+                              {activeMemory.personalLine}
+                            </p>
+                          )}
+                        </div>
+                      )}
                     </div>
                   )}
 

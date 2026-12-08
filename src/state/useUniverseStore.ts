@@ -17,6 +17,7 @@ const CONFIG_STORAGE_KEY = 'viktorie_universe_config_v1';
 const PROGRESS_STORAGE_KEY = 'viktorie_universe_progress_v1';
 
 export type QualityTier = 'cinematic' | 'balanced';
+export type UniverseLanguage = 'cz' | 'en';
 
 export interface UniverseProgress {
   currentChapter: ChapterId;
@@ -128,7 +129,12 @@ function loadPersistedConfig(): UniverseConfig {
   try {
     const raw = window.localStorage.getItem(CONFIG_STORAGE_KEY);
     if (!raw) return structuredClone(DEFAULT_UNIVERSE_CONFIG);
-    return mergeConfigWithDefaults(JSON.parse(raw) as Partial<UniverseConfig>);
+    const parsed = JSON.parse(raw) as Partial<UniverseConfig>;
+    // Ensure visitors with older cached config automatically receive newly deployed content
+    if ((parsed.version ?? 1) < DEFAULT_UNIVERSE_CONFIG.version) {
+      return structuredClone(DEFAULT_UNIVERSE_CONFIG);
+    }
+    return mergeConfigWithDefaults(parsed);
   } catch {
     return structuredClone(DEFAULT_UNIVERSE_CONFIG);
   }
@@ -209,6 +215,7 @@ export interface UniverseStoreState {
   isLoaded: boolean;
   loadingProgress: number;
   qualityTier: QualityTier;
+  language: UniverseLanguage;
   musicPlaying: boolean;
   sfxEnabled: boolean;
   masterVolume: number;
@@ -227,6 +234,7 @@ export interface UniverseStoreState {
   setLoaded: (loaded: boolean) => void;
   setLoadingProgress: (pct: number) => void;
   setQualityTier: (tier: QualityTier) => void;
+  setLanguage: (lang: UniverseLanguage) => void;
   setMusicPlaying: (playing: boolean) => void;
   setSfxEnabled: (enabled: boolean) => void;
   setMasterVolume: (vol: number) => void;
@@ -274,6 +282,7 @@ export const useUniverseStore = create<UniverseStoreState>((set, get) => ({
   loadingProgress: 12,
   qualityTier:
     typeof window !== 'undefined' && window.innerWidth < 768 ? 'balanced' : 'cinematic',
+  language: 'cz',
   musicPlaying: false, // Never autoplay before explicit interaction
   sfxEnabled: true,
   masterVolume: 0.72,
@@ -291,6 +300,7 @@ export const useUniverseStore = create<UniverseStoreState>((set, get) => ({
   setLoaded: (loaded) => set({ isLoaded: loaded, loadingProgress: loaded ? 100 : 12 }),
   setLoadingProgress: (pct) => set({ loadingProgress: Math.min(100, Math.max(0, pct)) }),
   setQualityTier: (tier) => set({ qualityTier: tier }),
+  setLanguage: (language) => set({ language }),
   setMusicPlaying: (playing) => set({ musicPlaying: playing }),
   setSfxEnabled: (enabled) => set({ sfxEnabled: enabled }),
   setMasterVolume: (vol) => set({ masterVolume: Math.min(1, Math.max(0, vol)) }),

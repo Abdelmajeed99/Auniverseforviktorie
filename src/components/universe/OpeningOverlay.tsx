@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Music2, Sparkles } from 'lucide-react';
+import { Music2, Sparkles, X } from 'lucide-react';
+import { PERSONAL_INTRO_EASTER_EGG } from '../../config/universeConfig';
 import { useUniverseStore } from '../../state/useUniverseStore';
 import { universeAudio } from '../../audio/UniverseAudio';
 
@@ -7,12 +9,30 @@ export function OpeningOverlay() {
   const opening = useUniverseStore((s) => s.config.opening);
   const audioCfg = useUniverseStore((s) => s.config.audio);
   const centralMessage = useUniverseStore((s) => s.config.centralMessage);
+  const language = useUniverseStore((s) => s.language);
   const envelopeOpened = useUniverseStore((s) => s.progress.envelopeOpened);
   const musicPlaying = useUniverseStore((s) => s.musicPlaying);
 
   const markEnvelopeOpened = useUniverseStore((s) => s.markEnvelopeOpened);
   const goToChapter = useUniverseStore((s) => s.goToChapter);
   const setMusicPlaying = useUniverseStore((s) => s.setMusicPlaying);
+
+  const [sealTaps, setSealTaps] = useState(0);
+  const [easterEggOpen, setEasterEggOpen] = useState(false);
+
+  const isCz = language === 'cz';
+
+  const handleWaxSealCrestTap = () => {
+    const next = sealTaps + 1;
+    if (next >= 3) {
+      setSealTaps(0);
+      universeAudio.playSecretFinale();
+      setEasterEggOpen(true);
+    } else {
+      setSealTaps(next);
+      universeAudio.playStarChime(next - 1, false);
+    }
+  };
 
   const handleOpenClick = () => {
     if (envelopeOpened) return;
@@ -64,6 +84,15 @@ export function OpeningOverlay() {
               transition={{ duration: 0.6 }}
               className="velvet-panel w-full max-w-md rounded-2xl px-6 py-5 text-center"
             >
+              <button
+                type="button"
+                onClick={handleWaxSealCrestTap}
+                title="Golden Wax Seal Crest"
+                aria-label="Golden Wax Seal Crest"
+                className="gold-wax-seal mx-auto mb-2.5 flex h-10 w-10 items-center justify-center rounded-full font-display text-sm font-bold text-[#2c1908] transition hover:scale-105 active:scale-95"
+              >
+                V
+              </button>
               <p className="font-hand text-2xl text-[#f7e7c4] sm:text-3xl">
                 {opening.envelopeFrontTitle}
               </p>
@@ -90,7 +119,15 @@ export function OpeningOverlay() {
             >
               <div className="mb-3 flex items-center justify-center gap-3 text-[#8a6532]/75">
                 <span className="h-px w-10 bg-[#8a6532]/35" />
-                <Sparkles className="h-4 w-4" />
+                <button
+                  type="button"
+                  onClick={handleWaxSealCrestTap}
+                  title="Golden Wax Seal Crest"
+                  aria-label="Golden Wax Seal Crest"
+                  className="gold-wax-seal flex h-8 w-8 items-center justify-center rounded-full font-display text-xs font-bold text-[#2c1908] transition hover:scale-110 active:scale-95"
+                >
+                  V
+                </button>
                 <span className="h-px w-10 bg-[#8a6532]/35" />
               </div>
 
@@ -138,6 +175,48 @@ export function OpeningOverlay() {
           )}
         </AnimatePresence>
       </div>
+
+      {/* 3-Tap Wax Seal Easter Egg Hidden Message */}
+      <AnimatePresence>
+        {easterEggOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setEasterEggOpen(false)}
+            className="pointer-events-auto fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              onClick={(e) => e.stopPropagation()}
+              className="fairytale-parchment relative w-full max-w-md rounded-2xl p-7 text-center"
+            >
+              <button
+                type="button"
+                onClick={() => setEasterEggOpen(false)}
+                aria-label="Close hidden note"
+                className="absolute right-3 top-3 rounded-full p-1.5 text-[#5c3a32]/75 hover:bg-[#8a6532]/15"
+              >
+                <X className="h-4 w-4" />
+              </button>
+              <div className="gold-wax-seal mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full font-display text-base font-bold text-[#2c1908]">
+                ♡
+              </div>
+              <p className="text-[10px] font-semibold tracking-[0.25em] uppercase text-[#7f5336]">
+                {isCz ? PERSONAL_INTRO_EASTER_EGG.badgeCz : PERSONAL_INTRO_EASTER_EGG.badgeEn}
+              </p>
+              <h3 className="font-display mt-1 text-2xl italic text-[#3d1422]">
+                {isCz ? PERSONAL_INTRO_EASTER_EGG.titleCz : PERSONAL_INTRO_EASTER_EGG.titleEn}
+              </h3>
+              <p className="font-hand mt-3 text-2xl leading-snug text-[#2f1a1f]">
+                {isCz ? PERSONAL_INTRO_EASTER_EGG.messageCz : PERSONAL_INTRO_EASTER_EGG.messageEn}
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

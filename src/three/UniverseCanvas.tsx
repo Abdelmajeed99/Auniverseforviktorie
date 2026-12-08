@@ -102,7 +102,7 @@ export function UniverseCanvas() {
   const theme = useUniverseStore((s) => s.config.theme);
 
   return (
-    <div className="fixed inset-0 z-0">
+    <div className="fixed inset-0 z-0 touch-none select-none">
       <Canvas
         shadows
         dpr={qualityTier === 'cinematic' ? [1, 1.85] : [1, 1.35]}

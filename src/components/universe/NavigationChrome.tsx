@@ -23,6 +23,7 @@ export function NavigationChrome() {
   const musicPlaying = useUniverseStore((s) => s.musicPlaying);
   const sfxEnabled = useUniverseStore((s) => s.sfxEnabled);
   const qualityTier = useUniverseStore((s) => s.qualityTier);
+  const language = useUniverseStore((s) => s.language);
   const isLoaded = useUniverseStore((s) => s.isLoaded);
 
   const goToChapter = useUniverseStore((s) => s.goToChapter);
@@ -31,6 +32,7 @@ export function NavigationChrome() {
   const setMusicPlaying = useUniverseStore((s) => s.setMusicPlaying);
   const setSfxEnabled = useUniverseStore((s) => s.setSfxEnabled);
   const setQualityTier = useUniverseStore((s) => s.setQualityTier);
+  const setLanguage = useUniverseStore((s) => s.setLanguage);
   const setCreatorOpen = useUniverseStore((s) => s.setCreatorOpen);
 
   if (!isLoaded) return null;
@@ -77,11 +79,11 @@ export function NavigationChrome() {
   return (
     <>
       {/* Top Fairytale Navigation Bar */}
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-1.5 px-2.5 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
         {/* Brand Emblem */}
-        <div className="pointer-events-auto flex items-center gap-2.5 rounded-full border border-[#d6b16b]/25 bg-[#080b1a]/75 px-3.5 py-1.5 backdrop-blur-md">
-          <Sparkles className="h-4 w-4 text-[#d6b16b]" />
-          <span className="font-display text-base italic tracking-wide text-[#f6eee3] sm:text-lg">
+        <div className="pointer-events-auto flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border border-[#d6b16b]/25 bg-[#080b1a]/75 px-3 py-1.5 backdrop-blur-md sm:gap-2.5 sm:px-3.5">
+          <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#d6b16b] sm:h-4 sm:w-4" />
+          <span className="font-display text-sm italic tracking-wide text-[#f6eee3] sm:text-lg">
             {config.recipientName}
           </span>
           <span className="hidden text-xs text-[#d6b16b]/70 md:inline">
@@ -119,13 +121,25 @@ export function NavigationChrome() {
           })}
         </nav>
 
-        {/* Right Controls: Music, SFX, Quality, Mobile Menu & Creator Studio */}
-        <div className="pointer-events-auto flex items-center gap-2">
+        {/* Right Controls: CZ/EN Toggle, Music, SFX, Quality, Mobile Menu & Creator Studio */}
+        <div className="pointer-events-auto flex shrink-0 items-center gap-1 sm:gap-2">
+          <button
+            type="button"
+            onClick={() => setLanguage(language === 'cz' ? 'en' : 'cz')}
+            aria-label="Toggle language Czech or English"
+            title="Switch CZ / EN"
+            className="flex min-h-[36px] items-center rounded-full border border-[#d6b16b]/35 bg-[#080b1a]/80 px-2.5 py-1.5 text-[11px] font-medium tracking-wider text-[#fae7be] backdrop-blur-md transition hover:border-[#d6b16b]"
+          >
+            <span className={language === 'cz' ? 'text-[#fae7be]' : 'text-[#f6eee3]/45'}>CZ</span>
+            <span className="mx-1 text-[#d6b16b]/45">/</span>
+            <span className={language === 'en' ? 'text-[#fae7be]' : 'text-[#f6eee3]/45'}>EN</span>
+          </button>
+
           <button
             type="button"
             onClick={handleToggleMusic}
             aria-label={musicPlaying ? 'Pause music' : 'Play music'}
-            className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs backdrop-blur-md transition ${
+            className={`flex min-h-[36px] min-w-[36px] items-center justify-center gap-1.5 rounded-full border px-2.5 py-1.5 text-xs backdrop-blur-md transition sm:px-3 ${
               musicPlaying
                 ? 'border-[#d6b16b]/60 bg-[#421020]/75 text-[#fae5b8] shadow-[0_0_18px_rgba(214,177,107,0.22)]'
                 : 'border-white/15 bg-[#080b1a]/75 text-[#f6eee3]/80 hover:border-[#d6b16b]/45 hover:text-[#f6eee3]'
@@ -162,7 +176,8 @@ export function NavigationChrome() {
               type="button"
               onClick={() => setCreatorOpen(true)}
               title="Personalization Dashboard (Creator Mode)"
-              className="flex items-center gap-1 rounded-full border border-[#d6b16b]/30 bg-[#080b1a]/75 px-2.5 py-1.5 text-xs text-[#d6b16b]/85 backdrop-blur-md transition hover:border-[#d6b16b] hover:bg-[#421020]/60 hover:text-[#fae6ba]"
+              aria-label="Customize Universe"
+              className="flex min-h-[36px] min-w-[36px] items-center justify-center gap-1 rounded-full border border-[#d6b16b]/30 bg-[#080b1a]/75 px-2.5 py-1.5 text-xs text-[#d6b16b]/85 backdrop-blur-md transition hover:border-[#d6b16b] hover:bg-[#421020]/60 hover:text-[#fae6ba]"
             >
               <Feather className="h-3.5 w-3.5" />
               <span className="hidden md:inline">Customize</span>
@@ -173,7 +188,7 @@ export function NavigationChrome() {
             type="button"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label="Open chapter navigation"
-            className="flex items-center gap-1 rounded-full border border-white/15 bg-[#080b1a]/80 p-2 text-[#f6eee3] backdrop-blur-md lg:hidden"
+            className="flex min-h-[36px] min-w-[36px] items-center justify-center gap-1 rounded-full border border-white/15 bg-[#080b1a]/80 p-2 text-[#f6eee3] backdrop-blur-md lg:hidden"
           >
             {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -258,12 +273,12 @@ export function NavigationChrome() {
 
       {/* Subtle Bottom Chapter Stepper (hidden during opening before envelope is opened) */}
       {(progress.currentChapter !== 'opening' || progress.envelopeOpened) && (
-        <footer className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex items-center justify-between px-4 py-3 sm:px-6">
+        <footer className="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex items-center justify-between px-3 py-2.5 sm:px-6 sm:py-3">
           <button
             type="button"
             disabled={currentIdx <= 0}
             onClick={goToPrevChapter}
-            className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/15 bg-[#080b1a]/70 px-3 py-1.5 text-xs text-[#f6eee3]/75 backdrop-blur-md transition hover:border-[#d6b16b]/45 hover:text-[#f6eee3] disabled:pointer-events-none disabled:opacity-0"
+            className="pointer-events-auto flex min-h-[38px] items-center gap-1 rounded-full border border-white/15 bg-[#080b1a]/70 px-3.5 py-1.5 text-xs text-[#f6eee3]/75 backdrop-blur-md transition hover:border-[#d6b16b]/45 hover:text-[#f6eee3] disabled:pointer-events-none disabled:opacity-0"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Previous</span>
@@ -278,7 +293,7 @@ export function NavigationChrome() {
             type="button"
             disabled={currentIdx < 0 || currentIdx >= chapters.length - 1}
             onClick={goToNextChapter}
-            className="pointer-events-auto flex items-center gap-1 rounded-full border border-[#d6b16b]/35 bg-[#421020]/70 px-3.5 py-1.5 text-xs text-[#fae8c0] backdrop-blur-md transition hover:border-[#d6b16b] hover:bg-[#421020]/95 disabled:pointer-events-none disabled:opacity-0"
+            className="pointer-events-auto flex min-h-[38px] items-center gap-1 rounded-full border border-[#d6b16b]/35 bg-[#421020]/70 px-3.5 py-1.5 text-xs text-[#fae8c0] backdrop-blur-md transition hover:border-[#d6b16b] hover:bg-[#421020]/95 disabled:pointer-events-none disabled:opacity-0"
           >
             <span>Next Chapter</span>
             <ChevronRight className="h-3.5 w-3.5" />

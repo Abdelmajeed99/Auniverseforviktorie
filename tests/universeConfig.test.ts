@@ -1,5 +1,16 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { DEFAULT_UNIVERSE_CONFIG } from '../src/config/universeConfig';
+import {
+  CHAPTER_META,
+  CZECH_TRANSLATIONS,
+  DEFAULT_UNIVERSE_CONFIG,
+  PERSONAL_ENDING_REPLY,
+  PERSONAL_GARDEN_DETAILS,
+  PERSONAL_INTRO_EASTER_EGG,
+  PERSONAL_MUSEUM_SLOTS,
+  PERSONAL_PETAL_PAYOFF,
+  PERSONAL_TALKING_COUNTER,
+  PERSONAL_VOICE_NOTE,
+} from '../src/config/universeConfig';
 import { getOrderedChapters, useUniverseStore } from '../src/state/useUniverseStore';
 
 describe('Viktorie — A Universe Made for You config & store', () => {
@@ -128,5 +139,19 @@ describe('Viktorie — A Universe Made for You config & store', () => {
     expect(restored.finalSignature).toBe('Yours always, A.');
     expect(restored.garden.flowers.some((f) => f.id === 'custom-starlight-daisy')).toBe(true);
     expect(restored.customScenes.some((s) => s.id === 'prague-tea')).toBe(true);
+  });
+
+  it('includes additive Czech-first personalization, 7 petal payoffs, and metadata constants', () => {
+    expect(useUniverseStore.getState().language).toBe('cz');
+    expect(CHAPTER_META.constellation.shortLabel).toBe('March 5th');
+    expect(Object.keys(PERSONAL_MUSEUM_SLOTS)).toHaveLength(6);
+    expect(Object.keys(PERSONAL_GARDEN_DETAILS)).toHaveLength(5);
+    expect(PERSONAL_PETAL_PAYOFF.sevenThings).toHaveLength(7);
+    expect(CZECH_TRANSLATIONS.postcard.letterParagraphs.length).toBeGreaterThanOrEqual(4);
+    expect(CZECH_TRANSLATIONS.finalRoom.letterSalutation).toBe('Milá Viktorie,');
+    expect(PERSONAL_TALKING_COUNTER.startDateIso).toBeTruthy();
+    expect(PERSONAL_VOICE_NOTE.labelCz).toBeTruthy();
+    expect(PERSONAL_ENDING_REPLY.replyButtonCz).toBeTruthy();
+    expect(PERSONAL_INTRO_EASTER_EGG.messageCz).toBeTruthy();
   });
 });

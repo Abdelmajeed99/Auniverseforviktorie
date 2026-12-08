@@ -1,16 +1,37 @@
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, Clock, Sparkles, Star } from 'lucide-react';
+import { PERSONAL_TALKING_COUNTER } from '../../config/universeConfig';
 import { useUniverseStore } from '../../state/useUniverseStore';
 import { universeAudio } from '../../audio/UniverseAudio';
 
+function formatElapsedSince(startIso: string, nowMs: number) {
+  const startMs = Date.parse(startIso);
+  const diff = Number.isFinite(startMs) ? Math.max(0, nowMs - startMs) : 0;
+  const totalSec = Math.floor(diff / 1000);
+  const days = Math.floor(totalSec / 86400);
+  const hours = Math.floor((totalSec % 86400) / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  return { days, hours, mins, secs };
+}
+
 export function ConstellationOverlay() {
   const constellation = useUniverseStore((s) => s.config.constellation);
+  const language = useUniverseStore((s) => s.language);
   const litIds = useUniverseStore((s) => s.progress.litStarIds);
   const completed = useUniverseStore((s) => s.progress.constellationCompleted);
   const activeStarId = useUniverseStore((s) => s.activeStarId);
   const lightStar = useUniverseStore((s) => s.lightStar);
   const revealAllStars = useUniverseStore((s) => s.revealAllStars);
   const goToChapter = useUniverseStore((s) => s.goToChapter);
+
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  useEffect(() => {
+    const id = window.setInterval(() => setNowMs(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  const elapsed = formatElapsedSince(PERSONAL_TALKING_COUNTER.startDateIso, nowMs);
 
   const activeStar =
     constellation.stars.find((s) => s.id === activeStarId) ??
@@ -69,6 +90,20 @@ export function ConstellationOverlay() {
               </button>
             );
           })}
+        </div>
+
+        {/* Live Days Since We Started Talking Counter */}
+        <div className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-[#d6b16b]/25 bg-[#080b1a]/70 px-3.5 py-1 text-[11px] text-[#f6eee3]/85 backdrop-blur-md">
+          <Clock className="h-3 w-3 text-[#d6b16b]" />
+          <span className="font-mono tracking-wide text-[#fae7be]">
+            {elapsed.days}d · {String(elapsed.hours).padStart(2, '0')}h ·{' '}
+            {String(elapsed.mins).padStart(2, '0')}m · {String(elapsed.secs).padStart(2, '0')}s
+          </span>
+          <span className="text-[#cbb8e6]/80">
+            {language === 'cz'
+              ? PERSONAL_TALKING_COUNTER.labelCz
+              : PERSONAL_TALKING_COUNTER.labelEn}
+          </span>
         </div>
       </div>
 

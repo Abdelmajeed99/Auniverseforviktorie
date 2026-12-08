@@ -1,15 +1,20 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, RefreshCw, Stamp } from 'lucide-react';
+import { CZECH_TRANSLATIONS } from '../../config/universeConfig';
 import { useUniverseStore } from '../../state/useUniverseStore';
 import { universeAudio } from '../../audio/UniverseAudio';
 
 export function PostcardScene() {
   const postcard = useUniverseStore((s) => s.config.postcard);
+  const language = useUniverseStore((s) => s.language);
   const flipped = useUniverseStore((s) => s.progress.postcardFlipped);
   const setPostcardFlipped = useUniverseStore((s) => s.setPostcardFlipped);
   const goToChapter = useUniverseStore((s) => s.goToChapter);
   const customScenes = useUniverseStore((s) => s.config.customScenes);
+
+  const isCz = language === 'cz';
+  const cz = CZECH_TRANSLATIONS.postcard;
 
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
@@ -40,12 +45,14 @@ export function PostcardScene() {
         className="mb-5 text-center"
       >
         <p className="text-[11px] tracking-[0.28em] uppercase text-[#d6b16b]/85">
-          Chapter VI · Correspondence
+          {isCz ? cz.chapterBadge : 'Chapter VI · Correspondence'}
         </p>
         <h2 className="font-display mt-1 text-3xl italic text-[#f6eee3] sm:text-4xl">
-          {postcard.title}
+          {isCz ? cz.title : postcard.title}
         </h2>
-        <p className="mt-1 text-xs text-[#f6eee3]/75 sm:text-sm">{postcard.subtitle}</p>
+        <p className="mt-1 text-xs text-[#f6eee3]/75 sm:text-sm">
+          {isCz ? cz.subtitle : postcard.subtitle}
+        </p>
       </motion.div>
 
       {/* Interactive 3D Flippable & Mouse-Reactive Vintage Postcard */}
@@ -203,11 +210,11 @@ export function PostcardScene() {
                     {postcard.frontLocationLabel}
                   </p>
                   <p className="font-display text-xl italic text-[#f6eee3] sm:text-2xl">
-                    Greetings across the night sky
+                    {isCz ? cz.frontCaption : 'Greetings across the night sky'}
                   </p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[#d6b16b]/45 bg-[#080b1a]/80 px-3 py-1 text-[11px] text-[#fae7be]">
-                  <RefreshCw className="h-3 w-3" /> Turn postcard
+                  <RefreshCw className="h-3 w-3" /> {isCz ? cz.turnCard : 'Turn postcard'}
                 </span>
               </div>
             </div>
@@ -222,18 +229,23 @@ export function PostcardScene() {
             <div className="flex flex-col justify-between sm:col-span-7 sm:border-r sm:border-[#8a6532]/25 sm:pr-5">
               <div>
                 <p className="text-[10px] tracking-[0.26em] uppercase text-[#7f5336]/80">
-                  Par Avion · Personal Note
+                  {isCz ? cz.noteHeader : 'Par Avion · Personal Note'}
                 </p>
                 <div className="font-hand mt-2.5 space-y-2 text-lg leading-snug text-[#2f1a1f] sm:text-[21px]">
-                  {postcard.letterParagraphs.map((p, i) => (
+                  {(isCz ? cz.letterParagraphs : postcard.letterParagraphs).map((p, i) => (
                     <p key={i}>{p}</p>
                   ))}
+                  {(isCz ? cz.psNote : postcard.psNote) && (
+                    <p className="pt-1 text-base italic text-[#5c2c34]">
+                      {isCz ? cz.psNote : postcard.psNote}
+                    </p>
+                  )}
                 </div>
               </div>
 
               <div className="mt-3 text-right">
                 <p className="font-signature text-2xl text-[#5c162d] sm:text-3xl">
-                  {postcard.signature}
+                  {isCz ? cz.signature : postcard.signature}
                 </p>
               </div>
             </div>
@@ -262,7 +274,7 @@ export function PostcardScene() {
               </div>
 
               <div className="flex items-center justify-between text-[11px] text-[#6d4838]">
-                <span>Click to view front illustration</span>
+                <span>{isCz ? cz.clickFrontHint : 'Click to view front illustration'}</span>
                 <RefreshCw className="h-3.5 w-3.5" />
               </div>
             </div>
@@ -278,7 +290,7 @@ export function PostcardScene() {
           className="inline-flex items-center gap-2 rounded-full border border-[#d6b16b]/45 bg-[#080b1a]/75 px-5 py-2 text-xs text-[#fae7be] backdrop-blur-md transition hover:border-[#d6b16b]"
         >
           <RefreshCw className="h-3.5 w-3.5" />
-          {flipped ? 'Show Postcard Front' : 'Read Back of Postcard'}
+          {flipped ? (isCz ? cz.flipBack : 'Show Postcard Front') : isCz ? cz.readBack : 'Read Back of Postcard'}
         </button>
 
         <button
@@ -286,7 +298,7 @@ export function PostcardScene() {
           onClick={() => goToChapter(nextTarget)}
           className="inline-flex items-center gap-2 rounded-full bg-[#421020] px-6 py-2 text-xs font-medium text-[#fae8c0] ring-1 ring-[#d6b16b]/55 transition hover:bg-[#5c162d]"
         >
-          Continue to Final Room <ArrowRight className="h-3.5 w-3.5" />
+          {isCz ? cz.continueBtn : 'Continue to Final Room'} <ArrowRight className="h-3.5 w-3.5" />
         </button>
       </div>
     </div>

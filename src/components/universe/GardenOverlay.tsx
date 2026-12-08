@@ -151,8 +151,8 @@ export function GardenOverlay() {
           </p>
         </div>
 
-        {/* Clickable Flower Guide Ribbon */}
-        <div className="pointer-events-auto flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#d6b16b]/20 bg-[#080b1a]/70 px-3 py-1.5 backdrop-blur-md">
+        {/* Clickable Flower Guide Ribbon (horizontal scroll on narrow phones, wrapped pill on wider screens) */}
+        <div className="pointer-events-auto flex max-w-[calc(100vw-1.5rem)] flex-nowrap items-center gap-1.5 overflow-x-auto rounded-2xl border border-[#d6b16b]/20 bg-[#080b1a]/75 px-2.5 py-1.5 backdrop-blur-md sm:max-w-full sm:flex-wrap sm:justify-center sm:rounded-full sm:px-3">
           {garden.flowers.map((flower, i) => {
             const isBloomed = bloomedIds.includes(flower.id);
             const isActive = activeFlowerId === flower.id;
@@ -161,16 +161,16 @@ export function GardenOverlay() {
                 key={flower.id}
                 type="button"
                 onClick={() => handleBookmarkClick(flower.id)}
-                className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs transition ${
+                className={`flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition ${
                   isActive
                     ? 'bg-[#d6b16b]/25 text-[#fae8be] ring-1 ring-[#d6b16b]/65'
                     : isBloomed
                       ? 'bg-white/10 text-[#f6eee3]'
-                      : 'text-[#f6eee3]/65 hover:bg-white/5 hover:text-[#f6eee3]'
+                      : 'text-[#f6eee3]/70 hover:bg-white/5 hover:text-[#f6eee3]'
                 }`}
               >
                 <span
-                  className="h-2 w-2 rounded-full"
+                  className="h-2 w-2 shrink-0 rounded-full"
                   style={{
                     backgroundColor: isBloomed ? flower.petalColor : '#7a738a',
                     boxShadow: isBloomed ? `0 0 8px ${flower.glowColor}` : 'none',
@@ -228,6 +228,24 @@ export function GardenOverlay() {
                     <p key={idx}>{para}</p>
                   ))}
                 </div>
+
+                {activeFlower.personalDetails && activeFlower.personalDetails.length > 0 && (
+                  <div className="mt-4 grid gap-2 border-t border-[#8a6532]/20 pt-3 sm:grid-cols-2">
+                    {activeFlower.personalDetails.map((detail, idx) => (
+                      <div
+                        key={idx}
+                        className="rounded-xl border border-[#8a6532]/25 bg-[#ede0c6]/70 px-3 py-2"
+                      >
+                        <p className="text-[10px] font-semibold tracking-wider uppercase text-[#7f5336]">
+                          {detail.label}
+                        </p>
+                        <p className="font-hand mt-0.5 text-lg leading-snug text-[#3d1621]">
+                          {detail.value}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               <div className="mt-4 flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[#8a6532]/25 pt-3">
@@ -244,14 +262,14 @@ export function GardenOverlay() {
                   <button
                     type="button"
                     onClick={() => selectFlower(null)}
-                    className="rounded-full border border-[#8a6532]/30 px-4 py-1.5 text-xs text-[#4b2d22] hover:bg-[#8a6532]/10"
+                    className="min-h-[36px] rounded-full border border-[#8a6532]/30 px-4 py-1.5 text-xs text-[#4b2d22] hover:bg-[#8a6532]/10"
                   >
                     Keep wandering
                   </button>
                   <button
                     type="button"
                     onClick={handleNextFlower}
-                    className="inline-flex items-center gap-1 rounded-full bg-[#421020] px-4 py-1.5 text-xs text-[#fae8c0] hover:bg-[#58162c]"
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded-full bg-[#421020] px-4 py-1.5 text-xs text-[#fae8c0] hover:bg-[#58162c]"
                   >
                     Next flower <ArrowRight className="h-3.5 w-3.5" />
                   </button>

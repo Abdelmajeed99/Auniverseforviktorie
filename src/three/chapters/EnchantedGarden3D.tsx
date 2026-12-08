@@ -308,11 +308,13 @@ export function EnchantedGarden3D() {
         ref={controlsRef}
         enableDamping
         dampingFactor={0.07}
+        rotateSpeed={0.82}
         minDistance={3.0}
         maxDistance={18.5}
         minPolarAngle={0.35}
         maxPolarAngle={Math.PI * 0.44}
         enablePan={false}
+        touches={{ ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_ROTATE }}
       />
 
       {/* Enchanted Moonlit Meadow Ground (clickable to wander) */}
